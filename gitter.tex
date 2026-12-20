@@ -5,7 +5,7 @@
 % For vakrere referanser
 \usepackage{cite}
 \usepackage{graphicx}
-\usepackage{subcaption}
+\usepackage{subcaption} % For å plassere to gigurer i én
 \usepackage{amssymb}
 \usepackage{amsthm}
 % For vaktorer
@@ -88,41 +88,125 @@ spenner dem ut, må vi introdusere noen begreper.
 Et ``standard'' cartesisk ko\"ordinatsystem er spent ut av de to
 aksene.  Hver akse, med $0$ i Origo, kan sees på som en skalering av
 vektoren fra $0$ til $1$, det vil si de vektorene $\vec{v} = (1,0)$ og
-$\vec{u}=(0,1)$.  Punktet $\frac{2}{3}$ på aksen er naturligvis
-$\frac{2}{3} \times 1$.  
+$\vec{u}=(0,1)$.  Punktet $\frac{2}{3}$ på X-aksen er naturligvis
+$\frac{2}{3} \times \vec{v}$.  
 Skalering er \emph{kontinuerlig} langs begge akser som gjør at planet
-spent ut av aksene også er det. 
+spent ut av aksene også er det
+
+\begin{figure}[htbp]
+  \centering
+  % --- Left TikZ Drawing ---
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth]
+      % Define custom colors
+      \definecolor{basisBlue}{RGB}{30, 100, 180}
+      \definecolor{scaledGreen}{RGB}{20, 120, 95}
+      \definecolor{sumRed}{RGB}{190, 20, 60}
+      
+      % Background grid and axes
+      \draw[step=1, gray!35, thin] (-0.5,-0.4) grid (3.5,3.5);
+      \draw[->, black!80] (-0.5,0) -- (3.5,0) node[right] {$x$};
+      \draw[->, black!80] (0,-0.4) -- (0,3.5) node[above] {$y$};
+      
+      % Orthogonal basis vectors
+      \draw[->, very thick, basisBlue] (0,0) -- (1,0)
+      node[midway, below=4pt] {$\vec{v}$};
+      \draw[->, very thick, basisBlue] (0,0) -- (0,1)
+      node[midway, left=4pt] {$\vec{u}$};
+      
+      \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
+      \fill[sumRed] (2,3) circle (2pt) node[above right, black] {$(2,3)$};
+    \end{tikzpicture}
+    \caption{$2\vec{v}+3\vec{u}$.}
+    \label{fig:orthogonal}
+  \end{subfigure}
+    \hfill % Adds flexible horizontal space between the two subfigures
+    % --- Right TikZ Drawing ---
+    \begin{subfigure}[b]{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=1.0, >=Stealth]
+        % Define custom colors
+        \definecolor{basisBlue}{RGB}{30, 100, 180}
+        \definecolor{scaledGreen}{RGB}{20, 120, 95}
+        \definecolor{sumRed}{RGB}{190, 20, 60}
+        
+        % Background grid and axes
+        % Den originale skalaen
+        \draw[step=1, gray!35, dashed] (-0.5,-0.4) grid (3.5,3.5);
+        % Den nye
+        \draw[xstep=1.5, ystep=2.5, gray!35, thin] (-0.5,-0.5) grid (5.0,5.5);        
+        \draw[->, black!80] (-0.5,0) -- (5.2,0) node[right] {$x$};
+        \draw[->, black!80] (0,-0.4) -- (0,5.7) node[above] {$y$};
+
+        % Verdier
+        \foreach \x in {1, 2, 3}
+        \draw ({1.5*\x},0.05) -- ({1.5*\x},-0.08) node[below] {$\x$};
+        \foreach \y in {1, 2}
+        \draw (0.05,{2.5*\y}) -- (-0.08,{2.5*\y}) node[left] {$\y$};
+        
+        
+        % Orthogonal basis vectors
+        \draw[->, very thick, basisBlue] (0,0) -- (1.5,0)
+        node[midway, below=4pt] {$\vec{v_1}$};
+        \draw[->, very thick, basisBlue] (0,0) -- (0,2.5)
+        node[midway, left=4pt] {$\vec{u_1}$};
+        
+        
+        \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
+        \fill[sumRed] (2,3) circle (2pt) node[above right, black] {$(\frac{4}{3},\frac{6}{5})$};
+      \end{tikzpicture}
+      \caption{$\frac{4}{3}\vec{v_2} + \frac{6}{5}\vec{u_2}$}
+      \label{fig:orthogonal}
+    \end{subfigure}
+    
+    \caption{Representasjonen av én og samme vektor avhenger av
+      basisvektorene.} 
+    \label{fig:basis-comparison}
+\end{figure}
+
+
+tesktteskt tesktteskt tesktteskt tesktteskt tesktteskt tesktteskt tesktteskt tesktteskt 
+
 
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.4, >=Stealth]
-    % Define custom colors to match the diagram
+\begin{subfigure}[b]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.4, >=Stealth]
+    % Farvene vi trenger
     \definecolor{basisBlue}{RGB}{30, 100, 180}
     \definecolor{scaledGreen}{RGB}{20, 120, 95}
     \definecolor{sumRed}{RGB}{190, 20, 60}
 
-    % 1. Background grid
+    % 1. Rutenett
     \draw[step=1, gray!35, thin] (-0.5,-0.4) grid (3.5,3.5);
 
-    % 2. Coordinate axes
+    % 2. Akser (ortogonale)
     \draw[->, black!80] (-0.5,0) -- (3.5,0) node[right] {$x$};
     \draw[->, black!80] (0,-0.4) -- (0,3.5) node[above] {$y$};
 
-    % Axis ticks and labels
-    \foreach \x in {0,1,2,3}
+    % Verdier
+    \foreach \x in {0 1,2,3}
         \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
-    \foreach \y in {0,1,2,3}
+    \foreach \y in {1,2,3}
         \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
 
-    % Right-angle marker at the origin
+    % AKsene er ortogonale 
     \draw[basisBlue, thin] (0.2,0) -- (0.2,0.2) -- (0,0.2);
 
     % 3. Dashed projection lines to (2,3)
-    \draw[dashed, gray!80] (2,0) -- (2,3);
-    \draw[dashed, gray!80] (0,3) -- (2,3);
+    %\draw[dashed, gray!80] (2,0) -- (2,3);
+    %\draw[dashed, gray!80] (0,3) -- (2,3);
 
-    % 4. Scaled vectors: v1 = 2e1 = (2,0) and v2 = 3e2 = (0,3)
+    % 5. Orthogonal unit basis vectors: v = (1,0) and u = (0,1)
+    \draw[->, very thick, basisBlue] (0,0) -- (1,0)
+        node[midway, below=4pt, basisBlue] {$\vec{v} = (1,0)$};
+    \draw[->, very thick, basisBlue] (0,0) -- (0,1)
+        node[midway, left=4pt, basisBlue] {$\vec{u} = (0,1)$};
+    
+    % 3. Scaled vectors: v1 = 2e1 = (2,0) and v2 = 3e2 = (0,3)
     \draw[->, very thick, densely dashed, scaledGreen] (0,0) -- (2,0);
     \draw[->, very thick, densely dashed, scaledGreen] (0,0) -- (0,3);
 
@@ -132,11 +216,6 @@ spent ut av aksene også er det.
     \node[left=6pt, align=right, scaledGreen] at (0, 2.2)
         {$3\mathbf{e}_2 = (0,3)$ \\ $\mathbf{v}_2 = (0,3)$};
 
-    % 5. Orthogonal unit basis vectors: e1 = (1,0) and e2 = (0,1)
-    \draw[->, very thick, basisBlue] (0,0) -- (1,0)
-        node[midway, below=4pt, basisBlue] {$\mathbf{e}_1 = (1,0)$};
-    \draw[->, very thick, basisBlue] (0,0) -- (0,1)
-        node[midway, left=4pt, basisBlue] {$\mathbf{e}_2 = (0,1)$};
 
     % 6. Resultant sum vector: v1 + v2 = (2,3)
     \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
@@ -145,10 +224,89 @@ spent ut av aksene også er det.
     % Label for the sum vector
     \node[right=8pt, align=left, sumRed] at (1.3, 1.55)
         {$\mathbf{v}_1 + \mathbf{v}_2 = (2,3)$ \\ $2\mathbf{e}_1 + 3\mathbf{e}_2 = (2,3)$};
-\end{tikzpicture}
-\caption{Two orthogonal basis vectors $\mathbf{e}_1=(1,0)$ and $\mathbf{e}_2=(0,1)$, their scaled multiples $2\mathbf{e}_1=(2,0)$ and $3\mathbf{e}_2=(0,3)$, and their vector sum $(2,3)$.}
-\label{fig:orthogonal-vector-sum}
+  \end{tikzpicture}
+  \caption{Two orthogonal basis vectors $\mathbf{e}_1=(1,0)$ and $\mathbf{e}_2=(0,1)$, their scaled multiples $2\mathbf{e}_1=(2,0)$ and $3\mathbf{e}_2=(0,3)$, and their vector sum $(2,3)$.}
+  \label{fig:orthogonal-vector-sum}
+\end{subfigure}
+
+\begin{subfigure}[b]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.4, >=Stealth]
+    % Farvene vi trenger
+    \definecolor{basisBlue}{RGB}{30, 100, 180}
+    \definecolor{scaledGreen}{RGB}{20, 120, 95}
+    \definecolor{sumRed}{RGB}{190, 20, 60}
+
+    % 1. Rutenett
+    \draw[step=1, gray!35, thin] (-0.5,-0.4) grid (3.5,3.5);
+
+    % 2. Akser (ortogonale)
+    \draw[->, black!80] (-0.5,0) -- (3.5,0) node[right] {$x$};
+    \draw[->, black!80] (0,-0.4) -- (0,3.5) node[above] {$y$};
+
+    % Verdier
+    \foreach \x in {0 1,2,3}
+        \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
+    \foreach \y in {1,2,3}
+        \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
+
+    % AKsene er ortogonale 
+    \draw[basisBlue, thin] (0.2,0) -- (0.2,0.2) -- (0,0.2);
+
+    % 3. Dashed projection lines to (2,3)
+    %\draw[dashed, gray!80] (2,0) -- (2,3);
+    %\draw[dashed, gray!80] (0,3) -- (2,3);
+
+    % 5. Orthogonal unit basis vectors: v = (1,0) and u = (0,1)
+    \draw[->, very thick, basisBlue] (0,0) -- (1,0)
+        node[midway, below=4pt, basisBlue] {$\vec{v} = (1,0)$};
+    \draw[->, very thick, basisBlue] (0,0) -- (0,1)
+        node[midway, left=4pt, basisBlue] {$\vec{u} = (0,1)$};
+    
+    % 3. Scaled vectors: v1 = 2e1 = (2,0) and v2 = 3e2 = (0,3)
+    \draw[->, very thick, densely dashed, scaledGreen] (0,0) -- (2,0);
+    \draw[->, very thick, densely dashed, scaledGreen] (0,0) -- (0,3);
+
+    % Labels for scaled vectors
+    \node[below=6pt, align=center, scaledGreen] at (1.7, 0)
+        {$2\mathbf{e}_1 = (2,0)$ \\ $\mathbf{v}_1 = (2,0)$};
+    \node[left=6pt, align=right, scaledGreen] at (0, 2.2)
+        {$3\mathbf{e}_2 = (0,3)$ \\ $\mathbf{v}_2 = (0,3)$};
+
+
+    % 6. Resultant sum vector: v1 + v2 = (2,3)
+    \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
+    \fill[sumRed] (2,3) circle (2pt) node[above right, black] {$(2,3)$};
+
+    % Label for the sum vector
+    \node[right=8pt, align=left, sumRed] at (1.3, 1.55)
+        {$\mathbf{v}_1 + \mathbf{v}_2 = (2,3)$ \\ $2\mathbf{e}_1 + 3\mathbf{e}_2 = (2,3)$};
+  \end{tikzpicture}
+  \caption{En annen tekst}
+  \label{fig:orthogonal-vector-sum}
+\end{subfigure}
+
+\caption{Denne gjelder begge}
+\label{fig:sammenligne to basis}
 \end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \begin{figure}[htbp]
 \centering
