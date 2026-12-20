@@ -86,7 +86,7 @@ spenner dem ut, må vi introdusere noen begreper.
 
 \subsection{Vektorrom og basisvektorer}
 
-Et ``standard'' cartesisk ko\"ordinatsystem er spent ut av de to
+Et ``standard'' cartesisk koordinatsystem er spent ut av de to
 aksene.  Hver akse, med $0$ i Origo, kan sees på som en skalering av
 vektoren fra $0$ til $1$, det vil si de vektorene $\vec{v} = (1,0)$ og
 $\vec{u}=(0,1)$.  Punktet $\frac{2}{3}$ på X-aksen er naturligvis
@@ -165,10 +165,9 @@ spent ut av aksene også er det
     \label{fig:basis-comparison}
 \end{figure}
 
-I Figur~\ref{fig:basis-enhet}(\ref{basis-enhet}) har vi et vektorrom
-med enhetsvektorene 
-som basisvektorer.  Om vi heller velger andre, som i
-Figur~\ref{fig:} får vi et vektorrom hvem samme vektor
+I Figur~\ref{fig:basis-enhet} har vi et vektorrom
+med enhetsvektorene  som basisvektorer.  Om vi heller velger andre,
+som i Figur~\ref{fig:ny-basis} får vi et vektorrom hvem samme vektor
 ha en annen representasjon.  Vi understreker at $(2,3)$ i det ene
 vektorrommet er identisk med $(\frac{4}{3},\frac{6}{5})$ i det andre;
 det er ikke slik at den ene representasjonen er ``bedre'' enn den
@@ -178,7 +177,6 @@ Vi kan konvertere fra det ``nye'' vektorrommet til det ``gamle'' ved å
 sette opp basisvektorene i en matrise $B$:
 $$B = \begin{bmatrix} v_{2x} & u_{2x} \\ v_{2y} & u_{2y} \end{bmatrix} =
 \begin{bmatrix} 1.5 & 2 \\ 2.5 & 1 \end{bmatrix}$$
-
 
 Om vi har en vektor $\vec{a}=(a_x, a_y)$ i det ``nye'' vektorrommet vil
 $B\vec{a}$ gi koordinatene i den ``gamle''.  I vårt eksempel
@@ -190,6 +188,7 @@ $$
 $$
 
 
+
 %
 %
 %
@@ -198,184 +197,308 @@ $$
 
 Det er ikke nødvendig at basisvektorene er ortogonale.  De vil spenne
 ut det samme planet; vi ser bort fra spesialtilfellet hvor de er
-parallelle.
-
+parallelle.  Hvilke verdier (koordinater) som represenrerer en vektor
+vil naturligvis avhengig av basis-vektorene på samme måte som de
+gjorde med ortogonale basisvektorer.
+Konvertering mellom basene er dog noe mer komplisert fordi
+determinanten ikke er 1.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[scale=1.1, >=Stealth]
-    % Define custom colors
-    \definecolor{basisBlue}{RGB}{30, 100, 180}
-    \definecolor{scaledGreen}{RGB}{20, 120, 95}
-    \definecolor{sumRed}{RGB}{190, 20, 60}
-
-    % Basis vectors and scalars: change these to adjust the lattice & sum
-    \def\bxone{0.66}
-    \def\byone{1.33}   % b1 = (1/3, 2/3)
-    \def\bxtwo{1.5}
-    \def\bytwo{0.5}   % b2 = (3/4, 1/4)
-
-    % Utregnet hvor (2,3) blir
-    \def\cOne{2.1}                      % scalar for b1
-    \def\cTwo{0.4}                      % scalar for b2
-
-    % Compute endpoints
-    \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
-    \pgfmathsetmacro{\vONEy}{\cOne*\byone}
-    \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
-    \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
-    \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
-    \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
-
-    % 1. Vårt nye koordinatsystem
-    \begin{scope}
-        \clip (-0.6,-0.5) rectangle (4,5);
-        % linjer parallelle med V og U
-        \begin{scope}[cm={\bxone,\byone,\bxtwo,\bytwo,(0,0)}]
-            \draw[step=1, gray!35, thin] (-1,-1) grid (5,5);
-        \end{scope}
+  % Define custom colors
+  \definecolor{basisBlue}{RGB}{30, 100, 180}
+  \definecolor{scaledGreen}{RGB}{20, 120, 95}
+  \definecolor{sumRed}{RGB}{190, 20, 60}
+  
+  % Basis vectors and scalars: change these to adjust the lattice & sum
+  \def\bxone{0.66}
+  \def\byone{1.33}   % b1 = (2/3, 4/3)
+  \def\bxtwo{1.5}
+  \def\bytwo{0.5}   % b2 = (3/2, 1/2)
+  
+  % Utregnet hvor (2,3) blir
+  \def\cOne{2.1}                      % scalar for b1
+  \def\cTwo{0.4}                      % scalar for b2
+  
+  % Compute endpoints
+  \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
+  \pgfmathsetmacro{\vONEy}{\cOne*\byone}
+  \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
+  \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
+  \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
+  \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
+  
+  % 1. Vårt nye koordinatsystem
+  \begin{scope}
+    \clip (-0.6,-0.5) rectangle (4,5);
+    % linjer parallelle med V og U
+    \begin{scope}[cm={\bxone,\byone,\bxtwo,\bytwo,(0,0)}]
+      \draw[step=1, gray!35, thin] (-1,-1) grid (5,5);
     \end{scope}
-
-    % 2. De "gamle" linjene x og y
-    \draw[->, black!75] (-0.6,0) -- (4, 0) node[right] {$x$};
-    \draw[->, black!75] (0,-0.5) -- (0,4.5) node[above] {$y$};
-    % med veridier for referanse
-    \foreach \x in {1, 2, 3}
-    \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
-    \foreach \y in {1, 2, 3, 4}
-    \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
-      
-    % 4. De nye vektorene.
-    \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
-        node[midway, below=4pt, basisBlue] {$\mathbf{b}_1$};
-    \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
-        node[midway, left=3pt, basisBlue] {$\mathbf{b}_2$};
-
-    % 5. Samme vektoren som tidligere
-    \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
-    \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
-    node[above right=2pt, black] {$\mathbf{v} = (2, 3)$};
-
-
-    % Sum label
-    \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
-        {$\frac{21}{5}\mathbf{b}_1 + \frac{4}{5}\mathbf{b}_2$};
-
-    % Origin marker
-    \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
+  \end{scope}
+    
+  % 2. De "gamle" linjene x og y
+  \draw[->, black!75] (-0.6,0) -- (4, 0) node[right] {$x$};
+  \draw[->, black!75] (0,-0.5) -- (0,4.5) node[above] {$y$};
+  % med veridier for referanse
+  \foreach \x in {1, 2, 3}
+  \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
+  \foreach \y in {1, 2, 3, 4}
+  \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
+  
+  % 4. De nye basisvektorene.
+  \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
+  node[midway, left=3pt, basisBlue] {$\mathbf{b}_1$};
+  \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
+  node[midway, below=3pt, basisBlue] {$\mathbf{b}_2$};
+  
+  % 5. Samme vektoren som tidligere
+  \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
+  \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
+  node[above right=2pt, black] {$\mathbf{c} = (2, 3)$};
+  
+  % Sum label
+  \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
+  {$\frac{21}{10}\mathbf{b}_1 + \frac{2}{5}\mathbf{b}_2$};
+       
+  % Origin marker
+  \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
 \end{tikzpicture}
-\caption{A non-orthogonal basis $\{\mathbf{b}_1, \mathbf{b}_2\}$ with its basis-aligned lattice grid, showing the scaled vectors $2\mathbf{b}_1$ and $\mathbf{b}_2$ summing to the target lattice point $\mathbf{v} = 2\mathbf{b}_1 + \mathbf{b}_2$.}
+\caption{Vektorrom spent ut av to ikke-ortigonale vektorer
+  $\mathbf{b}_1, \mathbf{b}_2$ og $\vec{c} = \left(\frac{21}{10},\frac{2}{5}\right)$.}
 \label{fig:ikke-ortogonal}
 \end{figure}
 
 I Figur~\ref{fig:ikke-ortogonal} har vi valgt basisvektorene
 $b_1 = \left(\frac{2}{3}, \frac{4}{3}\right), b_2 =\left(\frac{3}{2},
 \frac{1}{2}\right)$.
-Vi får da et ko\ördinatsystem som er ``skjevt'' i to dimensjoner;
+Vi får da et koordinatsystem som er ``skjevt'' i to dimensjoner;
 aksene merket $x$ og $y$ er med for referanse og strengt tatt ikke
 riktig, for x-aksen og y-aksen er alltid relativt til basisvektorene.
 
-For å identifisere vår (røde) referansevektor setter vi
+For å kunne identifisere vår (røde) referansevektor må vi ha en
+transformasjon til vårt ``nye'' koordinatsystem.  Vi setter
 $$
-$$B = \begin{bmatrix} \frac{2}{3} & \frac{3}{2} \\
+\renewcommand{\arraystretch}{1.25}
+\mathbf{B} = \begin{bmatrix} \frac{2}{3} & \frac{3}{2} \\
   \frac{4}{3} & \frac{1}{2} \end{bmatrix}
 $$
 som represeterer basisvektorene.
 
-Dersom
+Litt elementær lineær algebra gir
 $$
-B = \begin{bmatrix} a & b \\ c & d \end{bmatrix}
+\mathbf{B} = \begin{bmatrix} a & b \\ c & d \end{bmatrix}
 $$
-Da er $\det(\mathbf{B})$
+Da er
 $$
-B^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c &
-  a \end{bmatrix}
+B^{-1} = \frac{1}{\det{B}} \begin{bmatrix*}[r] d & -b \\ -c & a \end{bmatrix*}
 $$
-For å finne $B^{-1}$ må vi først finne determinanten:
+Vi finner
 $$
 \det(B) = \left(\frac{2}{3}\right)\left(\frac{1}{2}\right) -
 \left(\frac{3}{2}\right)\left(\frac{4}{3}\right) = \frac{1}{3} - 2 =
 -\frac{5}{3}
+{.}$$
+Det gir oss at $\frac{1}{\det{\mathbf{B}}} = -\frac{3}{5}$.
+  
+Satt sammen får vi
+$$
+\renewcommand{\arraystretch}{1.25}
+B^{-1} = -\frac{3}{5}
+\begin{bmatrix*}[r] \frac{1}{2} & -\frac{3}{2} \\
+  -\frac{4}{3} & \frac{2}{3}
+\end{bmatrix*}
+=
+\begin{bmatrix*}[r] -\frac{3}{10} & \frac{9}{10} \\
+  \frac{4}{5} & -\frac{2}{5}
+\end{bmatrix*}
 $$
 
+Om vi kaller vår (røde) referansevektor $\vec{r} = (2,3)$ får vi
+$$
+\mathbf{c} = B^{-1}\vec{r} =
+\begin{bmatrix*}[r] -\frac{3}{10} & \frac{9}{10} \\
+    \frac{4}{5} & -\frac{2}{5}
+\end{bmatrix*}
+\begin{bmatrix} 2 \\ 3 \end{bmatrix}
+{.}$$
+Det gir oss koordionatene (hvor vi ikke bruker $c_x$ og $c_y$):
+$$
+c_1 = \left(-\frac{3}{10}\right)(2) + \left(\frac{9}{10}\right)(3) =
+-\frac{6}{10} + \frac{27}{10} = \frac{21}{10}
+$$
+og 
+$$c_2 = \left(\frac{4}{5}\right)(2) + \left(-\frac{2}{5}\right)(3) =
+\frac{8}{5} - \frac{6}{5} = \frac{2}{5}
+{.}$$
 
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=1.1, >=Stealth]
-    % Define custom colors (matching the previous figure)
-    \definecolor{basisBlue}{RGB}{30, 100, 180}
-    \definecolor{scaledGreen}{RGB}{20, 120, 95}
-    \definecolor{sumRed}{RGB}{190, 20, 60}
-
-    % Basis vectors and scalars: change these to adjust the lattice & sum
-    \def\bxone{1.5} \def\byone{0.5}   % b1 = (1.5, 0.5)
-    \def\bxtwo{0.5} \def\bytwo{1.5}   % b2 = (0.5, 1.5)
-    \def\cOne{2}                      % scalar for b1
-    \def\cTwo{1}                      % scalar for b2
-
-    % Compute endpoints
-    \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
-    \pgfmathsetmacro{\vONEy}{\cOne*\byone}
-    \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
-    \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
-    \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
-    \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
-
-    % 1. Clip region and background Cartesian grid
-    \begin{scope}
-        \clip (-0.6,-0.5) rectangle (4.6,3.8);
-        \draw[step=1, gray!20, thin] (-1,-1) grid (5,4);
-
-        % Lattice points generated by b1 and b2
-        \foreach \i in {-2,...,4} {
-            \foreach \j in {-2,...,4} {
-                \pgfmathsetmacro{\lx}{\i*\bxone + \j*\bxtwo}
-                \pgfmathsetmacro{\ly}{\i*\byone + \j*\bytwo}
-                \fill[gray!55] (\lx,\ly) circle (1.6pt);
-            }
-        }
-    \end{scope}
-
-    % 2. Coordinate axes
-    \draw[->, black!75] (-0.6,0) -- (4.6,0) node[right] {$x$};
-    \draw[->, black!75] (0,-0.5) -- (0,3.8) node[above] {$y$};
-
-    % 3. Dashed parallelogram lines showing vector addition
-    \draw[dashed, gray!80] (\vONEx,\vONEy) -- (\sumX,\sumY);
-    \draw[dashed, gray!80] (\vTWOx,\vTWOy) -- (\sumX,\sumY);
-
-    % 4. Scaled vectors: c1*b1 and c2*b2
-    \draw[->, very thick, densely dashed, scaledGreen] (0,0) -- (\vONEx,\vONEy)
-        node[below right=2pt, scaledGreen] {$\cOne\mathbf{b}_1 = (3,1)$};
-    \draw[->, very thick, densely dashed, scaledGreen] (0,0) -- (\vTWOx,\vTWOy)
-        node[above left=2pt, scaledGreen] {$\cTwo\mathbf{b}_2 = (0.5,1.5)$};
-
-    % 5. Non-orthogonal basis vectors: b1 and b2
-    \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
-        node[midway, below=4pt, basisBlue] {$\mathbf{b}_1$};
-    \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
-        node[midway, left=3pt, basisBlue] {$\mathbf{b}_2$};
-
-    % 6. Resultant target lattice point: 2*b1 + 1*b2 = (3.5, 2.5)
-    \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
-    \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
-        node[above right=2pt, black] {$\mathbf{v} = (3.5, 2.5)$};
-
-    % Sum label
-    \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
-        {$2\mathbf{b}_1 + \mathbf{b}_2$};
-
-    % Origin marker
-    \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
-\end{tikzpicture}
-\caption{A non-orthogonal basis $\{\mathbf{b}_1, \mathbf{b}_2\}$ generating a 2D lattice, with the scaled vectors $2\mathbf{b}_1$ and $\mathbf{b}_2$ summing to the target lattice point $\mathbf{v} = 2\mathbf{b}_1 + \mathbf{b}_2$.}
-\label{fig:non-orthogonal-lattice-sum}
-\end{figure}
-
-END ENDEND ENDEND ENDEND ENDEND ENDEND END
+Det betyr at  $\vec{r}=(2,3)$ i ett koordinatsystem er lik
+$\left(\frac{21}{10},\frac{2}{5}\right)$ i et annet.  For å kunne
+finne den ene fra den andre må vi ha begge koordinatsystemenes
+basisvektorer.
 
 %
+%
+%
+\subsection{God og dårlig basis}
+
+I eksempelet i Figur~\ref{fig:ikke-ortogonal} har med omhu valgt
+basisvektorer som var nær, men ikke helt ortogonale.
+
+\begin{figure}[htbp]
+  \centering
+  % venstre 
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth]
+      % Define custom colors
+      \definecolor{basisBlue}{RGB}{30, 100, 180}
+      \definecolor{scaledGreen}{RGB}{20, 120, 95}
+      \definecolor{sumRed}{RGB}{190, 20, 60}
+      
+      % Basis vectors and scalars: change these to adjust the lattice & sum
+      \def\bxone{0.66}
+      \def\byone{1.33}   % b1 = (2/3, 4/3)
+      \def\bxtwo{1.5}
+      \def\bytwo{0.5}   % b2 = (3/2, 1/2)
+      
+      % Utregnet hvor (2,3) blir
+      \def\cOne{2.1}                      % scalar for b1
+      \def\cTwo{0.4}                      % scalar for b2
+      
+      % Compute endpoints
+      \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
+      \pgfmathsetmacro{\vONEy}{\cOne*\byone}
+      \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
+      \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
+      \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
+      \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
+      
+      % 1. Vårt nye koordinatsystem
+      \begin{scope}
+        \clip (-0.6,-0.5) rectangle (4,5);
+        % linjer parallelle med V og U
+        \begin{scope}[cm={\bxone,\byone,\bxtwo,\bytwo,(0,0)}]
+          \draw[step=1, gray!35, thin] (-1,-1) grid (5,5);
+        \end{scope}
+      \end{scope}
+      
+      % 2. De "gamle" linjene x og y
+      \draw[->, black!75] (-0.6,0) -- (4, 0) node[right] {$x$};
+      \draw[->, black!75] (0,-0.5) -- (0,4.5) node[above] {$y$};
+      % med veridier for referanse
+      \foreach \x in {1, 2, 3}
+      \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
+      \foreach \y in {1, 2, 3, 4}
+      \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
+  
+      % 4. De nye basisvektorene.
+      \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
+      node[midway, left=3pt, basisBlue] {$\mathbf{b}_1$};
+      \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
+      node[midway, below=3pt, basisBlue] {$\mathbf{b}_2$};
+
+      % Vis hvordan vi kommer dit
+      \draw[dotted, thick, basisBlue] (\bxone,\byone) --
+      ({1.95*\bxone}, {0.9*\sumY});
+      \draw[dotted, thick, basisBlue] ({1.9*\bxone}, {0.9*\sumY}) -- (\sumX,\sumY);      
+      
+      % 5. Samme vektoren som tidligere
+      \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
+      \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
+      node[above right=2pt, black] {$\mathbf{c} = (2, 3)$};
+  
+      % Sum label
+      \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
+      {$\frac{21}{10}\mathbf{b}_1 + \frac{2}{5}\mathbf{b}_2$};
+       
+      % Origin marker
+      \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
+    \end{tikzpicture}
+    \caption{God base}
+    \label{fig:bad-basis}
+  \end{subfigure}
+  \hfill % fyll tomrommet
+  % høyre
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth]
+      \clip (-0.6, -0.6) rectangle (5,5);
+      
+      % De samme fargene
+      \definecolor{basisBlue}{RGB}{30, 100, 180}
+      \definecolor{scaledGreen}{RGB}{20, 120, 95}
+      \definecolor{sumRed}{RGB}{190, 20, 60}
+      
+      % Basis vectors and scalars: change these to adjust the lattice & sum
+      \def\bxone{1.5}
+      \def\byone{1.0}   % b1 = (2/3, 4/3)
+      \def\bxtwo{1.0}
+      \def\bytwo{0.5}   % b2 = (3/2, 1/2)
+      
+      % Utregnet hvor (2,3) blir
+      \def\cOne{8}                      % scalar for b1
+      \def\cTwo{-10}                      % scalar for b2
+      
+      % Compute endpoints
+      \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
+      \pgfmathsetmacro{\vONEy}{\cOne*\byone}
+      \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
+      \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
+      \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
+      \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
+  
+      % 1. Vårt nye koordinatsystem
+      \begin{scope}
+        \clip (-0.6,-0.5) rectangle (4,5);
+        % linjer parallelle med V og U
+        \begin{scope}[cm={\bxone,\byone,\bxtwo,\bytwo,(0,0)}]
+          \draw[step=1, gray!35, thin] (-20,-20) grid (20,20);
+        \end{scope}
+      \end{scope}
+      
+      % 2. De "gamle" linjene x og y
+      \draw[->, black!75] (-0.6,0) -- (4, 0) node[right] {$x$};
+      \draw[->, black!75] (0,-0.5) -- (0,4.5) node[above] {$y$};
+      % med veridier for referanse
+      \foreach \x in {1, 2, 3, 5}
+      \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
+      \foreach \y in {1, 2, 3, 4}
+      \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
+      
+      % 4. De nye basisvektorene.
+      \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
+      node[midway, left=3pt, basisBlue] {$\mathbf{b}_1$};
+      \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
+      node[midway, below=3pt, basisBlue] {$\mathbf{b}_2$};
+
+      % Hvordan vi kommer dit
+      \draw[dotted, thick, basisBlue] (\bxone,\byone) --
+      (12,8);
+      \draw[dotted, thick, basisBlue] (12,8) -- (2,3);      
+  
+      % 5. Samme vektoren som tidligere
+      \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
+      \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
+      node[above right=2pt, black] {$\mathbf{c} = (2, 3)$};
+  
+      % Sum label
+      \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
+      {$9\mathbf{b}_1, -4\mathbf{b}_2$};
+           
+      % Origin marker
+      \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
+    \end{tikzpicture}
+    \caption{Dårlig basis}
+  \end{subfigure}
+  \caption{Representasjonen av én og samme vektor avhenger av
+    basisvektorene.} 
+  \label{fig:good-bad-basis}
+\end{figure}
+
+I Figur~\ref{fig:good-bad-basis} er 
+
 %
 %
 \subsection{ Diskrét vekttorrom}
