@@ -345,7 +345,7 @@ basisvektorer.
 
 %
 %
-\section{ Diskrét vekttorrom (gitter)}
+\subsection{ Diskrét vekttorrom (gitter)}
 %
 
 Vektorrommene er \emph{kontinuerlig} fordi skaleringen av 
@@ -579,15 +579,88 @@ $$
 B_{\text{dårlig}}\mathbf{w} = B_{\text{god}}(U\mathbf{w})
 $$
 
+\input{to-rektangler}
+
 I vårt eksempel med
 $B_{\text{god}} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$
 og en tilfeldig
 $U = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}$  får vi et nytt
 sett med basisvektorer: 
-
 $$
 B_{\text{dårlig}} = \begin{bmatrix} 7 & 4 \\ 8 & 5 \end{bmatrix}
 $$
+Disse to basisvektorene er vist i Figur~\ref{fig:rektangler}.
+
+
+Let s first verify that both bases generate the **exact same lattice** $\mathcal{L}$, and then run **Babai's Rounding Algorithm** on a target point $\mathbf{t}$ to show how the good basis snaps to the true closest point while the bad basis misses badly.
+
+ 1. Checking Both Bases
+
+Put each basis into matrix columns:
+
+* **Good Basis:** $\mathbf{B}_{\text{good}} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+* Determinant: $(1)(1) - (2)(2) = -3$ (area of fundamental parallelepiped = $3$).
+
+
+* **Bad Basis:** $\mathbf{B}_{\text{bad}} = \begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix}$
+* Determinant: $(4)(8) - (7)(5) = 32 - 35 = -3$ (same area = $3$).
+
+
+Because $\det(\mathbf{B}_{\text{good}}) = \det(\mathbf{B}_{\text{bad}}) = -3$, we can check the unimodular transformation matrix $\mathbf{U} = \mathbf{B}_{\text{good}}^{-1}\mathbf{B}_{\text{bad}}$:
+
+
+$$\mathbf{B}_{\text{good}}^{-1} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}, \qquad \mathbf{U} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$$
+
+
+Since $\mathbf{U}$ has integer entries and $\det(\mathbf{U}) = 1$, both bases generate the **exact same lattice**.
+
+
+%
+%
+
+\section{Beregninger i gitter}
+Før vi ser på selve kryptografien skal vi se på to problemer som er
+lette å formulere, men vanskelig å løse i et diskrét vektorrom med
+``dårlig'' basis, nemlig \emph{Korteste vektor} og \emph{Nærmeste vektor}.
+
+%
+%
+\subsection{Korteste vektor}
+%
+
+\begin{figure}[htbp]
+  \centering
+  % venstre 
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \input{korteste-vektor}
+    \caption{Korteste vektor med $B_{\text{god}}$.}
+    \label{fig:korteste-vektor-god}
+  \end{subfigure}
+  \hfill % fyll tomrommet
+  % høyre
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \input{korteste-med-dårlig}
+    \caption{Korteste vektor med $B_{\text{dårlig}}$.}
+    \label{fig:korteste-vektor-dårlig}
+  \end{subfigure}
+  % For begge figurene
+  \caption {Korteste vektor med to forskjellige basisvektorer}
+  \label{fig:korteste-vektor}
+\end{figure}
+
+I et kontinuerlig vektorrom gir det ikke mening å snakke om lengste
+eller korteste vektor.  Men i et gitter, og da i særdelehet et gitter
+med ortogonale basisvektorer, vil det være normalt at korteste vektor
+ikke er en av basisvektorene.  Prolemet å finne den kalles
+\emph{Shortest Vector Problem (SVP)}.
+
+I Figur~\ref{fig:korteste-vektor} ser vi ett og samme gitter i begge
+figurere, og derfor med samme korteste vektor,  men med
+$B_{\text{god}}$ i (\ref{fig:korteste-vektor-god}) og
+$B_{\text{dårlig}}$ i (\ref{fig:korteste-vektor-dårlig}). 
+
 er korteste vektor samme vektoren, men med denne basis har den  verdi
 $\vec{v} = (5, -3)$.  Jo smalere vinkel, jo høyere skalering.  
 Eneste kjente måte å finne korteste vektor er å regne ut lengden i
@@ -605,51 +678,234 @@ alle tall er heltall.
 Dersom som vi, som i Figur~\ref{fig:rektangler}, trekker frem
 rektanglene ser vi at det er ``lettere'' å lokalisere korte vektorer
 nær Origo om man har nær kvadratiske ``briller'' enn svært smale (selv
-om arealet er likt).  Denne figuren illustrerer på en måte bruken av
-gitter som kryptografisk kjøretøy: Den ``gode'' basisen er
-den hemmelige nøkkelen mens  den ``dårlige'' kan offentliggjøres.
+om arealet er likt).  Figur~\ref{fig:korteste-vektor-dårlig} viser
+samme gitter, men med basis 
 
-Konkret: Om Alice har $B_{\text{god}}$ kan hun enkelt generere $U$
+Denne figuren illustrerer på en måte bruken av gitter som
+kryptografisk kjøretøy: Den ``gode'' basisen er den hemmelige nøkkelen
+mens  den ``dårlige'' kan offentliggjøres.
+
+Konkret: Om Alice har $B_{\text{god}}$ kan hun enkelt generere
+transformasjon $U$
 slik at $B_{\text{dårlig}} = B_{\text{god}} U$, og slette $U$.  Hun
 kan nå holde $B_{\text{god}}$ hemmelig men offentliggjøre
 $B_{\text{dårlig}}$.  Hennes ``gode'' basis gjør det lett å gjøre
 beregnigner i gitteret, mens med kun de ``dårlige'' basisvektorene er
 det tungt.
-Hun har en ``snarvei''.  Strukturelt tilsvarer denne ``snarveien'' å
-kjenne faktorene i RSA.
+
+
+
+%\input{ekstra}
 
 
 %
 %
 \subsection{nærmeste}
 %
-Figur~\ref{fig:diskret-bare-noder} illustrerer at det nå er mulig å
-stille et interesant spørsmål: Gitt punktet $\mathbf{t} = (2,3) \notin
-\mathcal{L}$, hvilket element $\mathbf{v} \in \mathcal{L}$ er nærmest?
-Dette spørsmålet er helt sentralt i gitte-kryptografi.
 
-
-
-%
-%
-%
-
-\begin{table}[htbp]
+\begin{figure}[htbp]
+  \centering
+  % venstre 
+  \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \caption{Comparison of lattice-based problems.}
-    \label{tab:tufte-article}
-    \renewcommand{\arraystretch}{1.2} % Extra vertical breathing room
-    \setlength{\tabcolsep}{12pt}      % Extra horizontal breathing room
-    \begin{tabular}{@{} l c r @{}}    % @{} removes extra outer padding
-        \toprule
-        Problem & Class & Dimension \\
-        \midrule
-        Shortest Vector (SVP) & $\mathsf{NP}$-hard & $n$ \\
-        Closest Vector (CVP)  & $\mathsf{NP}$-hard & $n$ \\
-        Learning With Errors  & $\mathsf{NP}$      & $m \times n$ \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+    \input{nærmeste-god}
+    \caption{Nærmeste med $B_{\text{god}}$.}
+    \label{fig:nærmeste-god}
+  \end{subfigure}
+  \hfill % fyll tomrommet
+  % høyre
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \input{nærmeste-dårlig}
+    \caption{Nærmeste med $B_{\text{dårlig}}$.}
+    \label{fig:nærmeste-dårlig}
+  \end{subfigure}
+  % For begge figurene
+  \caption {Korteste vektor med to forskjellige basisvektorer}
+  \label{fig:nærmeste-vektor}
+\end{figure}
+
+I Figur~\ref{fig:to-diskrete-rom} (på
+side~\pageref{fig:to-diskrete-rom}) å vi at i gitter vil det alltid
+være punkter utenfor gitteret.  I tråd med problemet å finne korteste
+vektor, kan vi spørre: Gitt et punkt $\mathbf{t} \notin \mathcal{L}(B)$,
+hvilket element $\mathbf{v} \in \mathcal{L}$ er nærmest? 
+Vi kommer tilbake til hvordan dette kan brukes til å bygge et system
+som tilbyr offentlig-nøkkel--kryptografi.
+
+
+Vi skal arbeide både med Cartesiske koordinater, og med vårt gitter,
+med to sett basisvektorer.  Vi merker vektorer i det Cartesiske med
+$\mathbf{v}_{\text{c}}$.
+
+Vi starter med å velge oss et punkt
+på gitteret, for eksempel
+$\mathbf{v}_{\text{c}} = \mathbf{b}_1 +
+\mathbf{b}_2 = (1, 2) + (2, 1) = (3, 3)$.
+Vi introduserer en ``feil'', for eksempel $\mathbf{e} = (0.4, -0.3)$.
+Det gir oss et tilfeldig punkt:
+$$
+\mathbf{t_\text{c}} = \mathbf{v}_{\text{c}} +\mathbf{e} = (3.4,2.7){.}
+$$
+
+Distansen fra $\mathbf{t}$ til $\mathbf{v}_{\text{c}} = (3, 3)$ er
+\begin{equation}
+  \Vert{}\mathbf{t} - \mathbf{v}_{\text{c}}\Vert{} = \sqrt{{0.4}^2 +
+    {(-0.3)}^2} = \sqrt{0.25} = 0.5
+  \label{eq:avstand}
+\end{equation}
+
+Spørsmålet vi stiller er altså: Hvilket gitterpunkt er nærmest
+$\mathbf{t_\text{c}} = (3.4,2.7)$?
+
+%
+%
+\subsubsection{Løse med $\mathbf{B}_{\text{god}}$}
+
+Vi finner koordinatene til $\mathbf{t_\text{c}}$--som vi vet er ``i
+nærheten'' av et gitterpunkt--i rommet spent ut av $\mathbf{B}$.  Vi
+runder av i håp om å finne riktig gitterpunkt.
+
+For å finne $\mathbf{t}_{\text{c}}$ i vektorrommet spent ut av
+$\mathbf{B}_{\text{god}}$: 
+$$\mathbf{c} = \mathbf{B}_{\text{god}}^{-1}\mathbf{t}_{\text{c}}$$
+og fordi vi husker at $\det{B} = 3$ får vi
+$$\mathbf{c} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 &
+  1 \end{pmatrix}\begin{pmatrix} 3.4 \\ 2.7 \end{pmatrix} =
+-\frac{1}{3}\begin{pmatrix} 3.4 - 5.4 \\ -6.8 + 2.7 \end{pmatrix} =
+-\frac{1}{3}\begin{pmatrix} -2.0 \\ -4.1 \end{pmatrix} \approx \begin{pmatrix} 0.67 \\ 1.37 \end{pmatrix}$$
+
+Vi runder til nærmeste gitterpunkt:
+$$\lfloor \mathbf{c_1} \rceil = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$$
+og tilbake til $\mathbf{B}_{\text{god}}$:
+$$
+\mathbf{v}_{\text{god}} = 1\begin{pmatrix} 1 \\ 2 \end{pmatrix} +
+1\begin{pmatrix} 2 \\ 1 \end{pmatrix} = (3, 3)
+$$
+
+Det er hyggelig å se at $(3,3) = \mathbf{v}_{\text{c}}$.  Eller med
+andre ord: Ved å arbeide i $\mathbf{B}_{\text{god}}$ var vi i stand
+til å finne gitterpunktet som ble brukt før $\mathbf{e}$ ble lagt til.
+
+%
+%
+\subsubsection{Løse med $\mathbf{B}_{\text{dårlig}}$}
+
+Vi følger samme fremgangsmåte.  Først beregner vi den inverse:
+$$
+\mathbf{B}_{\text{dårlig}}^{-1} = -\frac{1}{3}\begin{pmatrix} 8 & -7
+  \\ -5 & 4 \end{pmatrix}
+$$
+og bruker det til å beregne koordinatene
+$\mathbf{c_2} = \mathbf{B}_{\text{dårlig}}^{-1}\mathbf{t}$:
+%
+$$
+\mathbf{c_2} =
+-\frac{1}{3}\begin{pmatrix} 8 & -7 \\ -5 & 4 \end{pmatrix}
+\begin{pmatrix} 3.4 \\ 2.7 \end{pmatrix} =
+-\frac{1}{3}\begin{pmatrix} 27.2 - 18.9 \\ -17.0 + 10.8 \end{pmatrix} =
+-\frac{1}{3}\begin{pmatrix} 8.3 \\ -6.2 \end{pmatrix}
+-\approx \begin{pmatrix} -2.77 \\ 2.07 \end{pmatrix}
+$$
+
+Vi runder til nærmeste gitterpunkt:
+$$
+\lfloor \mathbf{c_2} \rceil = \begin{pmatrix} -3 \\ 2 \end{pmatrix}
+$$
+som vi så multipliserer tilbake inn i$\mathbf{B}_{\text{dårlig}}$:
+$$
+\mathbf{v}_{\text{dårlig}} = -3\begin{pmatrix} 4 \\ 5 \end{pmatrix}
++ 2\begin{pmatrix} 7 \\ 8 \end{pmatrix} =
+\begin{pmatrix} -12 + 14 \\ -15 + 16 \end{pmatrix} = (2, 1)
+$$
+
+Dessverre er svaret feil.  Se Figur~\ref{fig:nærmeste-vektor} for en
+geometrisk tolkning.
+
+I (\ref{eq:avstand}) regnet vi ut at $|\mathbf{e}|=0.5$.  Avstanden
+her blir 
+$$
+\Vert{}\mathbf{t} - \mathbf{v}_{\text{dårlig}}\Vert{} = \sqrt{1.4^2
+  + 1.7^2} = \sqrt{1.96 + 2.89} = \sqrt{4.85} \approx 2.20{.}
+$$
+Det er mer enn fire ganger så langt unna!
+
+%
+%
+\subsection{Konklusjon}
+
+Årsaken til at vi ikke fikk riktig svar med den dårlige basen, er at
+``rutene'' strekkes til tynne streker (selv om arealet beholdes).
+Selv den lille endringen $|\mathbf{e}|=0.5$ var tilstrekkelig til å
+havne i en annen rute.  I tillegg kommer avrundingsfeil.  Her er
+verdiene små, men kombinasjonen av hundrevis av dimensjoner og
+basisvektorer som er svært nær å være parallelle gjør det i praksis
+umulig å finne nermeste gitterpunkt.
+
+%
+%
+\section{Gitter kryptografi}
+
+Vi kan bygge et offentlig-nøkkel--kryptosystem på problemet
+\emph{nærmeste vektor}\cite{goldreich1997public}.
+
+Generering av nøkler skjer slik:
+\begin{enumerate}
+\item Alice genererer en hemmelig nøkkel ved å velge seg en god basis $\mathbf{R}$
+  for et vektorrom bestående av $n$ korte, nesten ortogonale vektorer;
+\item Hun genererer en transformasjon $\mathbf{U}$ hvor alle elementene er
+  heltall med $$|\det{\mathbf{U}}| = 1$$.  Det sikrer at også
+  ${\mathbf{U}}^{-1}$ bare har heltall.  Alice sørger for at
+  verdiene i $\mathbf{U}$ er slik at basisvektorene blir nesten
+  parallelle, og
+\item Den offentlige nøkkelen er nå et sett basisvektorene $\mathbf{B}
+  = \mathbf{R}\mathbf{U}$.
+\end{enumerate}
+
+Når Bob vil sende en hemmelig melding til Alice:
+\begin{enumerate}
+\item Han koder meldingen som $ m = \mathbb{Z}^n$;
+\item Han mapper $m$ til et gitterpunkt med $\mathbf{B}m$, og
+\item Han bestemmer $t= \mathbf{B}m + e$, hvor $e$ er en liten
+  endring.
+\end{enumerate}  
+Det er nå umulig å finne $m$ fra $t$ uten tilgang på $\mathbf{R}$.
+
+Dekryptering:
+\begin{enumerate}
+\item Alice mottar $t$, et punkt ''i nærheten'' av et gitterpunkt.
+\item Ved å bruke sin gode basis finner hun
+  $$\mathbf{v} = \mathbf{R}\lfloor \mathbf{R}^{-1}\mathbf{c} \rceil
+  {;}$$
+\item  Fordi $\mathbf{R}$ er tilnærmet rektangulær finner hun ``lett''
+  riktig gitterverdi $\mathbf{v} = \mathbf{B}\mathbf{m}$, og
+\item Ved å multiplisere $$m = \mathbf{B}^{-1}v{.}$$
+\end{enumerate}
+
+Typisk anvendelse er å utveksle en sesjonsnøkkel, et tall, som er
+perfekt når formatet er $m = \mathbb{Z}^n$.
+
+
+%
+%
+\section{Konklusjoner}
+%
+
+I teorien er beregninger i ett (1) vektorrom identiske uavhengig av
+hvilken basis man bruker.  Men det er bare i teorien at teori og
+praksis er det samme.  Avrunding kombinert med eksponensiell vekst i
+antall muligheter som må forsøkes gir det man trenger.
+
+Som med det meste annet basert på problemeer som vokser eksponesielt
+uten å være basert på en underliggende algebraisk egenskap,
+er\footnote{\emph{famouns last words}} gitter-kryptografi trygg mot
+kvante-datamaskiner.
+
+Både \emph{Nærmeste
+Vektor}~\cite{van1981another,arora1997hardness,micciancio2002complexity}
+og \emph{Nærmeste vektor}~\cite{ajtai1998shortest} er \textsc{NP-hard}.
+Legg merke til at det er subtile kompleksitets-teoretiske nyanser!
+
 
 \bibliographystyle{plain}
 \bibliography{gitter}
