@@ -1,0 +1,66 @@
+%
+% Figur som viser den gode og dårlige basis sammen
+%
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      scale=0.65,
+      >=Stealth,
+      vector/.style={thick, ->},
+      latticepoint/.style={circle, fill=black!65, inner sep=1.4pt}
+    ]
+    
+    % 1. Faint background standard (orthogonal) coordinate grid
+    \draw[help lines, color=gray!18, thin] (-1,-1) grid (12,14);
+    
+    % 2. Standard coordinate axes
+    \draw[->, color=gray!60] (-1.2,0) -- (12.5,0) node[right, black] {$x$};
+    \draw[->, color=gray!60] (0,-1.2) -- (0,14.5) node[above, black] {$y$};
+
+    % 3. Shaded fundamental parallelogram of BAD basis: c1=(4,5), c2=(7,8) (Area = 3)
+    \fill[orange!25, draw=orange!80!black, thin]
+    (0,0) -- (4,5) -- (11,13) -- (7,8) -- cycle;
+
+    % 4. Shaded fundamental parallelogram of GOOD basis: b1=(1,2), b2=(2,1) (Area = 3)
+    \fill[blue!25, draw=blue!80!black, thin]
+    (0,0) -- (1,2) -- (3,3) -- (2,1) -- cycle;
+
+    % 5. Plot discrete lattice points: a*(1,2) + b*(2,1)
+    \foreach \a in {-2,...,8} {
+      \foreach \b in {-2,...,8} {
+        \pgfmathsetmacro{\px}{\a + 2*\b}
+        \pgfmathsetmacro{\py}{2*\a + \b}
+        \ifdim \px pt > -1.1pt \ifdim \px pt < 12.1pt
+        \ifdim \py pt > -1.1pt \ifdim \py pt < 14.1pt
+        \node[latticepoint] at (\px,\py) {};
+        \fi\fi\fi\fi
+      }
+    }
+
+    % 6. Good basis vectors
+    \draw[vector, blue!85!black, very thick] (0,0) -- (1,2)
+    node[above left=1pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{b}_1 = (1,2)$};
+    \draw[vector, teal!85!black, very thick] (0,0) -- (2,1)
+    node[below right=1pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{b}_2 = (2,1)$};
+
+    % 7. Bad basis vectors
+    \draw[vector, orange!90!black, very thick] (0,0) -- (4,5)
+    node[midway, left=4pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{c}_1 = (4,5)$};
+    \draw[vector, purple!85!black, very thick] (0,0) -- (7,8)
+    node[midway, below right=3pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{c}_2 = (7,8)$};
+
+    % 8. Origin label
+    \node[below left=1pt, gray!80!black, font=\footnotesize] at (0,0) {$(0,0)$};
+
+    % 9. Area comparison callout box
+    \node[draw=gray!40, fill=white, rounded corners=2pt, align=left, font=\footnotesize, anchor=north west]
+    at (0.4, 13.5) {
+      \textbf{To sett med basisvektorer for} $\mathcal{L}$:\\[2pt]
+      \textcolor{blue!80!black}{$\blacksquare$} God: $|\det(B_{\text{god}})| = 3$\\
+      \textcolor{orange!85!black}{$\blacksquare$} Dårlig: $|\det(B_{\text{dårlig}})| = 3$
+    };
+  \end{tikzpicture}
+  \caption{Rektangler av forskjellig størrelse} 
+  \label{fig:rektangler}
+\end{figure}
