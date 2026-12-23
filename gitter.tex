@@ -342,185 +342,6 @@ finne den ene fra den andre må vi ha begge koordinatsystemenes
 basisvektorer.
 
 
-%
-%
-\subsection{God og dårlig basis}
-
-I eksempelet i Figur~\ref{fig:ikke-ortogonal} har med omhu valgt
-basisvektorer som var nær, men ikke helt ortogonale.
-
-\begin{figure}[htbp]
-  \centering
-  % venstre 
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=1.0, >=Stealth]
-      % Define custom colors
-      \definecolor{basisBlue}{RGB}{30, 100, 180}
-      \definecolor{scaledGreen}{RGB}{20, 120, 95}
-      \definecolor{sumRed}{RGB}{190, 20, 60}
-      
-      % Basis vectors and scalars: change these to adjust the lattice & sum
-      \def\bxone{0.66}
-      \def\byone{1.33}   % b1 = (2/3, 4/3)
-      \def\bxtwo{1.5}
-      \def\bytwo{0.5}   % b2 = (3/2, 1/2)
-      
-      % Utregnet hvor (2,3) blir
-      \def\cOne{2.1}                      % scalar for b1
-      \def\cTwo{0.4}                      % scalar for b2
-      
-      % Compute endpoints
-      \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
-      \pgfmathsetmacro{\vONEy}{\cOne*\byone}
-      \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
-      \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
-      \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
-      \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
-      
-      % 1. Vårt nye koordinatsystem
-      \begin{scope}
-        \clip (-0.6,-0.5) rectangle (4,5);
-        % linjer parallelle med V og U
-        \begin{scope}[cm={\bxone,\byone,\bxtwo,\bytwo,(0,0)}]
-          \draw[step=1, gray!35, thin] (-1,-1) grid (5,5);
-        \end{scope}
-      \end{scope}
-      
-      % 2. De "gamle" linjene x og y
-      \draw[->, black!75] (-0.6,0) -- (4, 0) node[right] {$x$};
-      \draw[->, black!75] (0,-0.5) -- (0,4.5) node[above] {$y$};
-      % med veridier for referanse
-      \foreach \x in {1, 2, 3}
-      \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
-      \foreach \y in {1, 2, 3, 4}
-      \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
-  
-      % 4. De nye basisvektorene.
-      \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
-      node[midway, left=3pt, basisBlue] {$\mathbf{b}_1$};
-      \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
-      node[midway, below=3pt, basisBlue] {$\mathbf{b}_2$};
-
-      % Vis hvordan vi kommer dit
-      \draw[dotted, thick, basisBlue] (\bxone,\byone) --
-      ({1.95*\bxone}, {0.9*\sumY});
-      \draw[dotted, thick, basisBlue] ({1.9*\bxone}, {0.9*\sumY}) -- (\sumX,\sumY);      
-      
-      % 5. Samme vektoren som tidligere
-      \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
-      \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
-      node[above right=2pt, black] {$\mathbf{c} = (2, 3)$};
-  
-      % Sum label
-      \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
-      {$\frac{21}{10}\mathbf{b}_1 + \frac{2}{5}\mathbf{b}_2$};
-       
-      % Origin marker
-      \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
-    \end{tikzpicture}
-    \caption{God base}
-    \label{fig:bad-basis}
-  \end{subfigure}
-  \hfill % fyll tomrommet
-  % høyre
-  \begin{subfigure}[b]{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=1.0, >=Stealth]
-      \clip (-0.6, -0.6) rectangle (5,5);
-      
-      % De samme fargene
-      \definecolor{basisBlue}{RGB}{30, 100, 180}
-      \definecolor{scaledGreen}{RGB}{20, 120, 95}
-      \definecolor{sumRed}{RGB}{190, 20, 60}
-      
-      % Basis vectors and scalars: change these to adjust the lattice & sum
-      \def\bxone{1.5}
-      \def\byone{1.0}   % b1 = (2/3, 4/3)
-      \def\bxtwo{1.0}
-      \def\bytwo{0.5}   % b2 = (3/2, 1/2)
-      
-      % Utregnet hvor (2,3) blir
-      \def\cOne{8}                      % scalar for b1
-      \def\cTwo{-10}                      % scalar for b2
-      
-      % Compute endpoints
-      \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
-      \pgfmathsetmacro{\vONEy}{\cOne*\byone}
-      \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
-      \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
-      \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
-      \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
-  
-      % 1. Vårt nye koordinatsystem
-      \begin{scope}
-        \clip (-0.6,-0.5) rectangle (4,5);
-        % linjer parallelle med V og U
-        \begin{scope}[cm={\bxone,\byone,\bxtwo,\bytwo,(0,0)}]
-          \draw[step=1, gray!35, thin] (-20,-20) grid (20,20);
-        \end{scope}
-      \end{scope}
-      
-      % 2. De "gamle" linjene x og y
-      \draw[->, black!75] (-0.6,0) -- (4, 0) node[right] {$x$};
-      \draw[->, black!75] (0,-0.5) -- (0,4.5) node[above] {$y$};
-      % med veridier for referanse
-      \foreach \x in {1, 2, 3, 5}
-      \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
-      \foreach \y in {1, 2, 3, 4}
-      \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
-      
-      % 4. De nye basisvektorene.
-      \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
-      node[midway, left=3pt, basisBlue] {$\mathbf{b}_1$};
-      \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
-      node[midway, below=3pt, basisBlue] {$\mathbf{b}_2$};
-
-      % Hvordan vi kommer dit
-      \draw[dotted, thick, basisBlue] (\bxone,\byone) --
-      (12,8);
-      \draw[dotted, thick, basisBlue] (12,8) -- (2,3);      
-  
-      % 5. Samme vektoren som tidligere
-      \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
-      \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
-      node[above right=2pt, black] {$\mathbf{c} = (2, 3)$};
-  
-      % Sum label
-      \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
-      {$8\mathbf{b}_1, -10\mathbf{b}_2$};
-           
-      % Origin marker
-      \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
-    \end{tikzpicture}
-    \caption{Dårlig basis}
-  \end{subfigure}
-  \caption{Representasjonen av én og samme vektor avhenger av
-    basisvektorene.} 
-  \label{fig:good-bad-basis}
-\end{figure}
-
-I Figur~\ref{fig:good-bad-basis} er samme vektor $(2,3)$ representert
-i to vektorrom.
-
-Med basisvektoren $b_1=(\frac{2}{3}),\frac{4}{3},
-b_2=(\frac{3}{2}, \frac{1}{2})$ har $\vec{r}=(2,3)$ koordinater $(2.1,
-0.4)$.  Legg nøye merke til at skaleringen og addisjonen følger
-vektorrommet.
-
-Når basisvektorene ligger ``nærmere'' hverandre blir koordinatsystemet
-``klemt sammen'' og reéll avstand (til et punkt som ikke påvirkes av
-valg av basis) lenger.  Når basisvektorene er 
-$b_1=(\frac{3}{2},1), b_2=(1, \frac{1}{2})$ har $\vec{r}=(2,3)$
-koordinater $(8, -10)$.
-
-Vi kan gjøre vektorrommet så ``skjevt'' vi ønsker, og på den måten
-gjøre verdiene så store vi vil.  Det betyr også at vi kan lage
-hver ``rute'' så liten vi ønsker.  Når basisvektorene legges nærmere
-hverandre, da involverer utregningen stadig større tall, og
-avrundingsfeil brir et problem.  Her ligger kjernen i gitter-krypto;
-vi returnerer til dette senere.
-      
 
 %
 %
@@ -725,212 +546,77 @@ gitterpunkt; vi skriver $(2, 3) \notin \mathcal{L}(\mathbf{B})$.  I
 Figur~\ref{fig: standard-kan-ikke nås} ser vi at en 
 (brøk)del av en vektor er nødvendig for å nå til $\textbf{c}$.
 
-
 %
 %
-\subsection{Korteste vektor}
-
-Lengden på en basisvektor er $1$ relativ til vektorrommet den er med
-på å spenne ut.  Relativt til vårt standard Cartesiske vektorrom
-bruker vi den Euklidske lengden.  Våre basisvektorer $\mathbf{b}_{1,2}:
-\Vert{}(1, 2)\Vert{} = \sqrt{1^2 + 2^2} = \sqrt{5}$.
-
+\subsection {Konvertering mellom basisvektorer}
 %
-% Viser et enkelt koordinatsystem hvor korteste vektoer ikke er
-% basisvektor 
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[
-      scale=1.25,
-      >=Stealth,
-      vector/.style={thick, ->},
-      latticepoint/.style={circle, fill=black!75, inner sep=1.8pt},
-      indexlabel/.style={font=\scriptsize, text=blue!80!black, fill=white, inner sep=1pt}
-    ]
-    
-    % 1. Faint background standard (orthogonal) coordinate grid
-    \draw[help lines, color=gray!20, thin] (-2,-2) grid (3,3);
-    
-    % 2. Standard coordinate axes
-    \draw[->, color=gray!60] (-2.2,0) -- (3.5,0) node[right, black] {$x$};
-    \draw[->, color=gray!60] (0,-2.2) -- (0,3.5) node[above, black] {$y$};
-    % med veridier for referanse
-    \foreach \x in {-2, -1, 0, 1, 2, 3}
-    \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
-    \foreach \y in {-2, -1, 1, 2, 3, 4}
-    \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
 
-    % 3. Lattice grid lines generated by b1=(1,2) and b2=(2,1)
-    \begin{scope}
-        \clip (-2.1,-2.1) rectangle (3.1,3.1);
-        \foreach \i in {-4,...,4} {
-            % Lines parallel to b2 = (2,1)
-            \draw[blue!15, thin] (\i-4, 2*\i-2) -- (\i+4, 2*\i+2);
-            % Lines parallel to b1 = (1,2)
-            \draw[blue!15, thin] (2*\i-2, \i-4) -- (2*\i+2, \i+4);
-        }
-    \end{scope}
+Om vi ønsker å finne et nytt sett med 
+med basisvektorer for \emph{det samme vektorrommet}. 
+Ethvert sett av lineært uavhengige og ikke parallelle vektorer i et
+vektorrom spenner ut det samme rommet; årsaken er at alle vektorer i
+et rom kan uttrykkes gjennom basisvektorene.
+AV grunner vi skal komme returnere til, kaller vi de to basisene vi
+bruke $B_{\text{god}}$ og  $B_{\text{dårlig}}$.
 
-    % 4. Plot discrete lattice points with basis coordinates (a, b)
-    %    Each point sits at standard coordinate a*(1,2) + b*(2,1)
-    \foreach \a in {-3,...,3} {
-      \foreach \b in {-3,...,3} {
-        \pgfmathsetmacro{\px}{\a + 2*\b}
-        \pgfmathsetmacro{\py}{2*\a + \b}
-        \ifdim \px pt > -2.1pt \ifdim \px pt < 3.1pt
-        \ifdim \py pt > -2.1pt \ifdim \py pt < 3.1pt
-        \node[latticepoint] at (\px,\py) {};
-        \node[indexlabel, above right=2pt] at (\px,\py) {$(\a,\b)$};
-        \fi\fi\fi\fi
-      }
-    }
+At et vektorrom er diskrét påvirker ikke dette.  Ettersom skalering
+utelukkende skal skje med heltall må alle elementene i matrisen som
+beskriver overgangen fra den ene til den andre være heltall.
 
-    % 5. Basis vectors b1 and b2
-    \draw[vector, blue!80!black, very thick] (0,0) -- (1,2)
-    node[midway, left=2pt, fill=white, inner sep=1pt] {$\mathbf{b}_1$};
-
-    \draw[vector, teal!80!black, very thick] (0,0) -- (2,1)
-    node[midway, below right=1pt, fill=white, inner sep=1pt] {$\mathbf{b}_2$};
-
-    % 6. Dashed subtraction step: start at tip of b1, add -b2 to land at v = (1, -1)
-    \draw[vector, teal!80!black, dashed] (1,2) -- (-1,1)
-        node[midway, above left=-1pt, font=\footnotesize, fill=white, inner sep=1pt] {$-\mathbf{b}_2$};
-
-    % 7. Shortest non-zero lattice vector v = b1 - b2 -> basis coordinates (1, -1)
-    \draw[vector, red!80!black, ultra thick] (0,0) -- (-1,1)
-    node[midway, below left=1pt, fill=white, inner sep=1pt] {$\mathbf{v}$};
-
-  \end{tikzpicture}
-  \caption{Korteste vektor} 
-  \label{fig:korteste-vektor}
-\end{figure}
-
-I et gitter med basisvektorer som ikke er ortogonale, da er ikke
-nødvendigvis basisvektorene de korteste.  I
-Figur~\ref{fig:korteste-vektor} ser vi at
+Selv om vi bruker 2D i alle eksemplene så har alle gitterpunktene
+$\mathbf{v}$ formen
 $$
-\Vert{}(-1, 1)\Vert{} = \sqrt{(-1)^2 + 1^2} = \sqrt{2} < \sqrt{5}
-$$ 
-Det er tilfeldig at gitterpunktet $(1,-1)$ ligger på $(-1,1)$.  Vi
-noterer at avstanden til gitter-punket $(-1,1)$ også er $\sqrt{2}$.
-At de to korteste er speilet rundt Origo er fordi basisvektorene er
-like lange, og er speilet rundt vektoren $\vec{v}=(1,1)$.
-
-\begin{definition}[Korteste vektor]
-  Gitt en basis $\mathbf{B}$ for et gitter $\mathcal{L}(\mathbf{B})$,
-  finn den korteste, ikke-null, vektoren $\mathbf{v} \in
-  \mathcal{L}(\mathbf{B})$
-\end{definition}
-
-Med en ``god basis'' er basisvektorene korte og med god ``spredning'',
-som i Figur~\ref{fig:korteste-vektor}.  Da vil den korteste vektoren i
-sin alminnelighet være noen få skaleringer og addisjoner av
-basisvektorene.  Ingen annen metode enn å søke gjennom alle nodene er
-kjent.  
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[
-      scale=0.38,
-      >=Stealth,
-      vector/.style={thick, ->},
-      latticepoint/.style={circle, fill=black!60, inner sep=1pt}
-    ]
-    
-    % 1. Faint background standard (orthogonal) coordinate grid
-    \draw[help lines, color=gray!18, thin] (-2,-2) grid (22,27);
-    
-    % 2. Standard coordinate axes
-    \draw[->, color=gray!60] (-2.5,0) -- (22.8,0) node[right, black] {$x$};
-    \draw[->, color=gray!60] (0,-2.5) -- (0,27.8) node[above, black] {$y$};
-
-    % 3. Plot the EXACT same lattice points: a*(1,2) + b*(2,1)
-    \foreach \a in {-4,...,15} {
-      \foreach \b in {-4,...,15} {
-        \pgfmathsetmacro{\px}{\a + 2*\b}
-        \pgfmathsetmacro{\py}{2*\a + \b}
-        \ifdim \px pt > -2.1pt \ifdim \px pt < 22.1pt
-        \ifdim \py pt > -2.1pt \ifdim \py pt < 27.1pt
-        \node[latticepoint] at (\px,\py) {};
-        \fi\fi\fi\fi
-      }
-    }
-    
-    % 4. Faint skewed grid lines of the bad basis c1=(4,5), c2=(7,8)
-    \begin{scope}
-      \clip (-2,-2) rectangle (22,27);
-      \foreach \k in {-4,...,6} {
-        % Lines parallel to c1 = (4,5)
-        \draw[orange!20, thin] (7*\k-12, 8*\k-15) -- (7*\k+24, 8*\k+30);
-        % Lines parallel to c2 = (7,8)
-        \draw[orange!20, thin] (4*\k-14, 5*\k-16) -- (4*\k+28, 5*\k+32);
-      }
-    \end{scope}
-
-    % 5. Bad basis vectors from the origin
-    \draw[vector, orange!90!black, very thick] (0,0) -- (4,5)
-    node[midway, left=2pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{c}_1 = (4,5)$};
-    
-    \draw[vector, purple!85!black, very thick] (0,0) -- (7,8)
-    node[midway, below right=1pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{c}_2 = (7,8)$};
-    
-    % 6. Overshoot path: 5*c1 = (20,25)
-    \draw[vector, orange!90!black, dashed, thick] (4,5) -- (20,25);
-    %node[midway, above left=2pt, font=\footnotesize, fill=white, inner sep=1pt] {$5\mathbf{c}_1 = (20,25)$};
-    
-    % Step markers along 5*c1
-    %\foreach \s in {2,3,4,5} {
-    %  \node[circle, fill=orange!90!black, inner sep=1.4pt] at (4*\s, 5*\s) {};
-    %}
-
-    % 7. Backtrack path: -3*c2 = (-21,-24) from (20,25) to (-1,1)
-    \draw[vector, purple!85!black, dashed, thick] (20,25) -- (-1,1);
-    %node[midway, below right=2pt, font=\footnotesize, fill=white, inner sep=1pt] {$-3\mathbf{c}_2 = (-21,-24)$};
-    
-    % Step markers along -3*c2
-    %\foreach \s in {1,2} {
-    %  \node[circle, fill=purple!85!black, inner sep=1.4pt] at (20-7*\s, 25-8*\s) {};
-    %}
-
-    % 8. Shortest non-zero lattice vector v = (-1,1)
-    \draw[vector, red!80!black, ultra thick] (0,0) -- (-1,1);
-    \node[circle, fill=red!80!black, inner sep=1.8pt] at (-1,1) {};
-    \node[left=3pt, red!80!black, font=\footnotesize, fill=white, inner sep=1pt] at (-1,1) {$\mathbf{v} = (-1,1)$};
-    
-    % 9. Origin label
-    \node[below left=1pt, gray!80!black, font=\footnotesize] at (0,0) {$(0,0)$}; 
-  \end{tikzpicture}
-  \caption{Korteste vektor med dårlig basis} 
-  \label{fig:korteste-vektor-dårlig}
-\end{figure}
-
-I Figur~\ref{fig:korteste-vektor-dårlig} har vi valgt en ``dårlig''
-basis.  Med
+\mathbf{v} = B\mathbf{z}, \mathbf{z} \in \mathbb{Z}^n
 $$
-\mathbf{B} = \begin{bmatrix} 7 & 4 \\ 8 & 5 \end{bmatrix}
+Om vi nå setter opp en ny basis ved å multiplisere med $U$, en matrise som
+beskriver vektorer i samme rom (altså skaleringer og sammensetting av
+basisvektorene) som, fordi dette er et gitter, kun inneholder heltall:
 $$
-er korteste vektor samme vektoren, men i den nye basisen har den verdi
-$\vec{v} = (5, -3)$.  Eneste verktøyet tilgjengelig er å multiplisere
-basisvektorene med heltall, og ``se'' om man lander i nærheten av
-Origo.
+B_{\text{dårlig}} = B_{\text{god}} U
+$$
+det betyr at for en vektor (et gitter-punkt) $\textbf{w}$ må vi ha 
+$$
+B_{\text{dårlig}}\mathbf{w} = B_{\text{god}}(U\mathbf{w})
+$$
+
+I vårt eksempel med
+$B_{\text{god}} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$
+og en tilfeldig
+$U = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}$  får vi et nytt
+sett med basisvektorer: 
+
+$$
+B_{\text{dårlig}} = \begin{bmatrix} 7 & 4 \\ 8 & 5 \end{bmatrix}
+$$
+er korteste vektor samme vektoren, men med denne basis har den  verdi
+$\vec{v} = (5, -3)$.  Jo smalere vinkel, jo høyere skalering.  
+Eneste kjente måte å finne korteste vektor er å regne ut lengden i
+spiraler rundt $(0,0)$ (i de ``dårlige'' basisvektorens vektorrom).
+Jo lenger unna Origo man starter, jo flere runder i spiralen må man
+gjøre.  
 Antallet kombinasjoner som må undersøkes vokser kvadratisk med
-koefisientene i svaret.  Du må la begge koefisientene 
+koefisientene i svaret.
 
+Videre, gitter i to dimensjoner er et spesialtilfelle og søk er
+enklere.  I praksis vil man ha 100 eller flere dimensjoner, og søk
+utover i ``spiralen'' blir svært bergningsmessig krevende selv om
+alle tall er heltall.
 
+Dersom som vi, som i Figur~\ref{fig:rektangler}, trekker frem
+rektanglene ser vi at det er ``lettere'' å lokalisere korte vektorer
+nær Origo om man har nær kvadratiske ``briller'' enn svært smale (selv
+om arealet er likt).  Denne figuren illustrerer på en måte bruken av
+gitter som kryptografisk kjøretøy: Den ``gode'' basisen er
+den hemmelige nøkkelen mens  den ``dårlige'' kan offentliggjøres.
 
-
-Ingen annen metode enn å søke er kjent, og i formuleringen  er ingen
-kjent algebraisk struktur som primtall eller tilsvarende som kan
-inneholde svakheter.
-
-
-
-
-
-
-
-
-
+Konkret: Om Alice har $B_{\text{god}}$ kan hun enkelt generere $U$
+slik at $B_{\text{dårlig}} = B_{\text{god}} U$, og slette $U$.  Hun
+kan nå holde $B_{\text{god}}$ hemmelig men offentliggjøre
+$B_{\text{dårlig}}$.  Hennes ``gode'' basis gjør det lett å gjøre
+beregnigner i gitteret, mens med kun de ``dårlige'' basisvektorene er
+det tungt.
+Hun har en ``snarvei''.  Strukturelt tilsvarer denne ``snarveien'' å
+kjenne faktorene i RSA.
 
 
 %
