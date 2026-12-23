@@ -1,0 +1,79 @@
+%
+%
+% Viser korteste vektpor med en dårlig basis
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      scale=0.25,
+      >=Stealth,
+      vector/.style={thick, ->},
+      latticepoint/.style={circle, fill=black!60, inner sep=1pt}
+    ]
+    
+    % 1. Faint background standard (orthogonal) coordinate grid
+    \draw[help lines, color=gray!18, thin] (-2,-2) grid (22,27);
+    
+    % 2. Standard coordinate axes
+    \draw[->, color=gray!60] (-2.5,0) -- (22.8,0) node[right, black] {$x$};
+    \draw[->, color=gray!60] (0,-2.5) -- (0,27.8) node[above, black] {$y$};
+
+    % 3. Plot the EXACT same lattice points: a*(1,2) + b*(2,1)
+    \foreach \a in {-4,...,15} {
+      \foreach \b in {-4,...,15} {
+        \pgfmathsetmacro{\px}{\a + 2*\b}
+        \pgfmathsetmacro{\py}{2*\a + \b}
+        \ifdim \px pt > -2.1pt \ifdim \px pt < 22.1pt
+        \ifdim \py pt > -2.1pt \ifdim \py pt < 27.1pt
+        \node[latticepoint] at (\px,\py) {};
+        \fi\fi\fi\fi
+      }
+    }
+    
+    % 4. Faint skewed grid lines of the bad basis c1=(4,5), c2=(7,8)
+    \begin{scope}
+      \clip (-2,-2) rectangle (22,27);
+      \foreach \k in {-4,...,6} {
+        % Lines parallel to c1 = (4,5)
+        \draw[orange!20, thin] (7*\k-12, 8*\k-15) -- (7*\k+24, 8*\k+30);
+        % Lines parallel to c2 = (7,8)
+        \draw[orange!20, thin] (4*\k-14, 5*\k-16) -- (4*\k+28, 5*\k+32);
+      }
+    \end{scope}
+
+    % 5. Bad basis vectors from the origin
+    \draw[vector, orange!90!black, very thick] (0,0) -- (4,5)
+    node[midway, left=2pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{c}_1 = (4,5)$};
+    
+    \draw[vector, purple!85!black, very thick] (0,0) -- (7,8)
+    node[midway, below right=1pt, font=\footnotesize, fill=white, inner sep=1pt] {$\mathbf{c}_2 = (7,8)$};
+    
+    % 6. Overshoot path: 5*c1 = (20,25)
+    \draw[vector, orange!90!black, dashed, thick] (4,5) -- (20,25);
+    %node[midway, above left=2pt, font=\footnotesize, fill=white, inner sep=1pt] {$5\mathbf{c}_1 = (20,25)$};
+    
+    % Step markers along 5*c1
+    %\foreach \s in {2,3,4,5} {
+    %  \node[circle, fill=orange!90!black, inner sep=1.4pt] at (4*\s, 5*\s) {};
+    %}
+
+    % 7. Backtrack path: -3*c2 = (-21,-24) from (20,25) to (-1,1)
+    \draw[vector, purple!85!black, dashed, thick] (20,25) -- (-1,1);
+    %node[midway, below right=2pt, font=\footnotesize, fill=white, inner sep=1pt] {$-3\mathbf{c}_2 = (-21,-24)$};
+    
+    % Step markers along -3*c2
+    %\foreach \s in {1,2} {
+    %  \node[circle, fill=purple!85!black, inner sep=1.4pt] at (20-7*\s, 25-8*\s) {};
+    %}
+
+    % 8. Shortest non-zero lattice vector v = (-1,1)
+    \draw[vector, red!80!black, ultra thick] (0,0) -- (-1,1);
+    \node[circle, fill=red!80!black, inner sep=1.8pt] at (-1,1) {};
+    \node[left=3pt, red!80!black, font=\footnotesize, fill=white, inner sep=1pt] at (-1,1) {$\mathbf{v} = (-1,1)$};
+    
+    % 9. Origin label
+    \node[below left=1pt, gray!80!black, font=\footnotesize] at (0,0) {$(0,0)$}; 
+  \end{tikzpicture}
+  \caption{Korteste vektor med dårlig basis} 
+  \label{fig:korteste-vektor-dårlig}
+\end{figure}
