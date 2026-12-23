@@ -592,27 +592,27 @@ $$
 Disse to basisvektorene er vist i Figur~\ref{fig:rektangler}.
 
 
-Let s first verify that both bases generate the **exact same lattice** $\mathcal{L}$, and then run **Babai's Rounding Algorithm** on a target point $\mathbf{t}$ to show how the good basis snaps to the true closest point while the bad basis misses badly.
+%% Let s first verify that both bases generate the **exact same lattice** $\mathcal{L}$, and then run **Babai's Rounding Algorithm** on a target point $\mathbf{t}$ to show how the good basis snaps to the true closest point while the bad basis misses badly.
 
- 1. Checking Both Bases
+%%  1. Checking Both Bases
 
-Put each basis into matrix columns:
+%% Put each basis into matrix columns:
 
-* **Good Basis:** $\mathbf{B}_{\text{good}} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
-* Determinant: $(1)(1) - (2)(2) = -3$ (area of fundamental parallelepiped = $3$).
-
-
-* **Bad Basis:** $\mathbf{B}_{\text{bad}} = \begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix}$
-* Determinant: $(4)(8) - (7)(5) = 32 - 35 = -3$ (same area = $3$).
+%% * **Good Basis:** $\mathbf{B}_{\text{good}} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+%% * Determinant: $(1)(1) - (2)(2) = -3$ (area of fundamental parallelepiped = $3$).
 
 
-Because $\det(\mathbf{B}_{\text{good}}) = \det(\mathbf{B}_{\text{bad}}) = -3$, we can check the unimodular transformation matrix $\mathbf{U} = \mathbf{B}_{\text{good}}^{-1}\mathbf{B}_{\text{bad}}$:
+%% * **Bad Basis:** $\mathbf{B}_{\text{bad}} = \begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix}$
+%% * Determinant: $(4)(8) - (7)(5) = 32 - 35 = -3$ (same area = $3$).
 
 
-$$\mathbf{B}_{\text{good}}^{-1} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}, \qquad \mathbf{U} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$$
+%% Because $\det(\mathbf{B}_{\text{good}}) = \det(\mathbf{B}_{\text{bad}}) = -3$, we can check the unimodular transformation matrix $\mathbf{U} = \mathbf{B}_{\text{good}}^{-1}\mathbf{B}_{\text{bad}}$:
 
 
-Since $\mathbf{U}$ has integer entries and $\det(\mathbf{U}) = 1$, both bases generate the **exact same lattice**.
+%% $$\mathbf{B}_{\text{good}}^{-1} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}, \qquad \mathbf{U} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$$
+
+
+%% Since $\mathbf{U}$ has integer entries and $\det(\mathbf{U}) = 1$, both bases generate the **exact same lattice**.
 
 
 %
