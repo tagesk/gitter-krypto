@@ -1,0 +1,19 @@
+    \begin{tikzpicture}[scale=1.0, >=Stealth]
+      % Fargene
+      \definecolor{basisBlue}{RGB}{30, 100, 180}
+      \definecolor{sumRed}{RGB}{190, 20, 60}
+      
+      % hjelpelinjer og akser
+      \draw[step=1, gray!35, thin] (-0.5,-0.4) grid (3.5,3.5);
+      \draw[->, black!80] (-0.5,0) -- (3.5,0) node[right] {$x$};
+      \draw[->, black!80] (0,-0.4) -- (0,3.5) node[above] {$y$};
+      
+      % basisvektorene
+      \draw[->, very thick, basisBlue] (0,0) -- (1,0)
+      node[midway, below=4pt] {$\vec{v_1}$};
+      \draw[->, very thick, basisBlue] (0,0) -- (0,1)
+      node[midway, left=4pt] {$\vec{u_1}$};
+      
+      \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
+      \fill[sumRed] (2,3) circle (2pt) node[above right, black] {$(2,3)$};
+    \end{tikzpicture}

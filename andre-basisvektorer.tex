@@ -1,0 +1,30 @@
+
+      \begin{tikzpicture}[scale=1.0, >=Stealth]
+        % De samme fargene
+        \definecolor{basisBlue}{RGB}{30, 100, 180}
+        \definecolor{sumRed}{RGB}{190, 20, 60}
+        
+        % Den originale skalaen for referanse
+        \draw[step=1, gray!35, dashed] (-0.5,-0.4) grid (3.5,3.5);
+        % Den nye
+        \draw[xstep=1.5, ystep=2.5, gray!35, thin] (-0.5,-0.5) grid
+        (5.0,5.5);
+        \draw[->, black!80] (-0.5,0) -- (5.2,0)
+        node[right] {$x$}; 
+        \draw[->, black!80] (0,-0.4) -- (0,5.7) node[above] {$y$};
+
+        % Verdier
+        \foreach \x in {1, 2, 3}
+        \draw ({1.5*\x},0.05) -- ({1.5*\x},-0.08) node[below] {$\x$};
+        \foreach \y in {1, 2}
+        \draw (0.05,{2.5*\y}) -- (-0.08,{2.5*\y}) node[left] {$\y$};
+        
+        % Nye basisvektorer
+        \draw[->, very thick, basisBlue] (0,0) -- (1.5,0)
+        node[midway, below=4pt] {$\vec{v_2}$};
+        \draw[->, very thick, basisBlue] (0,0) -- (0,2.5)
+        node[midway, left=4pt] {$\vec{u_2}$};
+        
+        \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
+        \fill[sumRed] (2,3) circle (2pt) node[above right, black] {$(\frac{4}{3},\frac{6}{5})$};
+      \end{tikzpicture}
