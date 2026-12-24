@@ -48,19 +48,21 @@
 Det skjer en god del innen kryptografien for tiden.  Mer i år enn de
 siste ti årene til sammen.  Drivkraften er kombinasjonen av Shors
 algoritme~\cite{shor1994algorithms, shor1997polynomial}, at
-kvantemaskiner ikke kan betraktes som kun teoretiske konstruksjoner,
-multiplisert med effekten av KI på matematiske problemer.
+kvantemaskiner ikke lenger kan betraktes som kun teoretiske
+konstruksjoner, multiplisert med effekten av KI på matematiske
+problemer.
 
-Klassisk asymetrisk kryptografi er basert på faktorisering (RSA)
-eller diskret logaritmer over tallkropper (D-H, ElGamal) eller basert
-på elliptiske kurver (ECC).  Alle hviler på antagelser man ikke
+Klassisk asymetrisk kryptografi er basert på
+diskret logaritmer over tallkropper (D-H, ElGamal) eller elliptiske
+kurver (ECC), eller på faktorisering (RSA).  Alle hviler på antagelser
+man ikke 
 forstår hvorfor man ikke kan (mot)bevise.
 
 De matematiske problemene som ligger til grunn for asymetrisk
 kryptografi er basert på at det finnes en skjult, indre struktur som
 er ``usynlig'' fordi den er ``svak'' i forhold til størrelsen på
 tallkroppen.  Shors algoritme bruker Quantum Fourier Transformasjon
-til å bringe strukturen frem.
+til å bringe strukturen (signalet) frem.
 
 Symmetrisk kryptografi, derimot, synes ikke å være truet på noen
 interessant måte av kvantemaskiner.  Algoritmene fokuserer på å
@@ -73,10 +75,11 @@ bit) men det er beregningsmessig billig å gå fra \textsc{AES-128} til
 Det vi ønsker er å bygge asymetrisk kryptografi på problemer som er
 ``vanskelige'' på grunn av sin størrelse, ikke på grunn av (skjulte)
 algebraiske 
-egenskaper.  Enkle problemer i lineær algebra basert på vektorrom med
-ikke-normale basisvektorer synes å ha stort potensiale.  Såkalt
-gitter-krypto\footnote{\textit{Lattice-based cryptography} på
-engelsk.} synes å kunne anvendes.
+egenskaper.  En annen mulighet er
+gitter-krypto\footnote{\textit{Lattice-based cryptography} på 
+engelsk.} Det er teknikk basert på spørsmål som stilles i kontekst av
+vektorrom med ikke-ortogonale, diskét basisvektorer.
+
 
 %
 %
@@ -91,37 +94,21 @@ spenner dem ut, må vi introdusere noen begreper.
 
 Et ``standard'' cartesisk koordinatsystem er spent ut av de to
 aksene.  Hver akse, med $0$ i Origo, kan sees på som en skalering av
-vektoren fra $0$ til $1$, det vil si de vektorene $\vec{v} = (1,0)$ og
+vektoren fra $0$ til $1$, det vil si de to vektorene $\vec{v} = (1,0)$
+og 
 $\vec{u}=(0,1)$.  Punktet $\frac{2}{3}$ på X-aksen er naturligvis
 $\frac{2}{3} \times \vec{v}$.  
 Skalering er \emph{kontinuerlig} langs begge akser som gjør at planet
-spent ut av aksene også er det
+spent ut av aksene også er det.
 
 \begin{figure}[htbp]
   \centering
   % venstre 
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.0, >=Stealth]
-      % Fargene
-      \definecolor{basisBlue}{RGB}{30, 100, 180}
-      \definecolor{scaledGreen}{RGB}{20, 120, 95}
-      \definecolor{sumRed}{RGB}{190, 20, 60}
-      
-      % hjelpelinjer og akser
-      \draw[step=1, gray!35, thin] (-0.5,-0.4) grid (3.5,3.5);
-      \draw[->, black!80] (-0.5,0) -- (3.5,0) node[right] {$x$};
-      \draw[->, black!80] (0,-0.4) -- (0,3.5) node[above] {$y$};
-      
-      % Unitvektorene
-      \draw[->, very thick, basisBlue] (0,0) -- (1,0)
-      node[midway, below=4pt] {$\vec{v_1}$};
-      \draw[->, very thick, basisBlue] (0,0) -- (0,1)
-      node[midway, left=4pt] {$\vec{u_1}$};
-      
-      \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
-      \fill[sumRed] (2,3) circle (2pt) node[above right, black] {$(2,3)$};
-    \end{tikzpicture}
+    %
+    \input{normal-basis}
+    %
     \caption{$2\vec{v_1}+3\vec{u_1}$.}
     \label{fig:basis-enhet}
   \end{subfigure}
@@ -129,63 +116,36 @@ spent ut av aksene også er det
     % høyre
     \begin{subfigure}[b]{0.48\textwidth}
       \centering
-      \begin{tikzpicture}[scale=1.0, >=Stealth]
-        % De samme fargene
-        \definecolor{basisBlue}{RGB}{30, 100, 180}
-        \definecolor{scaledGreen}{RGB}{20, 120, 95}
-        \definecolor{sumRed}{RGB}{190, 20, 60}
-        
-        % Den originale skalaen
-        \draw[step=1, gray!35, dashed] (-0.5,-0.4) grid (3.5,3.5);
-        % Den nye
-        \draw[xstep=1.5, ystep=2.5, gray!35, thin] (-0.5,-0.5) grid
-        (5.0,5.5);
-        \draw[->, black!80] (-0.5,0) -- (5.2,0)
-        node[right] {$x$}; 
-        \draw[->, black!80] (0,-0.4) -- (0,5.7) node[above] {$y$};
-
-        % Verdier
-        \foreach \x in {1, 2, 3}
-        \draw ({1.5*\x},0.05) -- ({1.5*\x},-0.08) node[below] {$\x$};
-        \foreach \y in {1, 2}
-        \draw (0.05,{2.5*\y}) -- (-0.08,{2.5*\y}) node[left] {$\y$};
-        
-        % Nye basisvektorer
-        \draw[->, very thick, basisBlue] (0,0) -- (1.5,0)
-        node[midway, below=4pt] {$\vec{v_2}$};
-        \draw[->, very thick, basisBlue] (0,0) -- (0,2.5)
-        node[midway, left=4pt] {$\vec{u_2}$};
-        
-        \draw[->, ultra thick, sumRed] (0,0) -- (2,3);
-        \fill[sumRed] (2,3) circle (2pt) node[above right, black] {$(\frac{4}{3},\frac{6}{5})$};
-      \end{tikzpicture}
+      %
+      \input{andre-basisvektorer}
       \caption{$\frac{4}{3}\vec{v_2} + \frac{6}{5}\vec{u_2}$}
       \label{fig:ny-basis}
     \end{subfigure}
     
     \caption{Representasjonen av én og samme vektor avhenger av
       basisvektorene.} 
-    \label{fig:basis-comparison}
+    \label{fig:basis-sammenligning}
 \end{figure}
 
 I Figur~\ref{fig:basis-enhet} har vi et vektorrom
 med enhetsvektorene  som basisvektorer.  Om vi heller velger andre,
-som i Figur~\ref{fig:ny-basis} får vi et vektorrom hvem samme vektor
+som i Figur~\ref{fig:ny-basis} får vi et vektorrom hvor samme vektor
 ha en annen representasjon.  Vi understreker at $(2,3)$ i det ene
 vektorrommet er identisk med $(\frac{4}{3},\frac{6}{5})$ i det andre;
 det er ikke slik at den ene representasjonen er ``bedre'' enn den
 andre. 
 
 Vi kan konvertere fra det ``nye'' vektorrommet til det ``gamle'' ved å
-sette opp basisvektorene i en matrise $B$:
-$$B = \begin{bmatrix} v_{2x} & u_{2x} \\ v_{2y} & u_{2y} \end{bmatrix} =
-\begin{bmatrix} 1.5 & 2 \\ 2.5 & 1 \end{bmatrix}$$
-
+sette opp basisvektorene i en matrise:
+$$
+B_{\text{ny}} = \begin{bmatrix} v_{2x} & u_{2x} \\ v_{2y} & u_{2y} \end{bmatrix} =
+\begin{bmatrix} \frac{3}{2} & 0 \\ 0 & \frac{5}{2} \end{bmatrix}
+$$
 Om vi har en vektor $\vec{a}=(a_x, a_y)$ i det ``nye'' vektorrommet vil
-$B\vec{a}$ gi koordinatene i den ``gamle''.  I vårt eksempel
+$B_{\text{ny}}\vec{a}$ gi koordinatene i den ``gamle''.  I vårt eksempel
 
 $$
-\begin{bmatrix} \frac{3}{2} & 0 \\ 0 & 2.5 \end{bmatrix}
+B_{\text{ny}}\vec{a} = \begin{bmatrix} \frac{3}{2} & 0 \\ 0 & 2.5 \end{bmatrix}
 (\frac{4}{3},\frac{6}{5}) = (\frac{4}{3}\frac{3}{2} + 0,
 0 + \frac{6}{5}\frac{5}{2}) = (2,3)
 $$
