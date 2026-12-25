@@ -160,76 +160,17 @@ $$
 
 Det er ikke nødvendig at basisvektorene er ortogonale.  De vil spenne
 ut det samme planet; vi ser bort fra spesialtilfellet hvor de er
-parallelle.  Hvilke verdier (koordinater) som represenrerer en vektor
+parallelle.  Hvilke verdier (koordinater) som representerer en vektor 
 vil naturligvis avhengig av basis-vektorene på samme måte som de
 gjorde med ortogonale basisvektorer.
 Konvertering mellom basene er dog noe mer komplisert fordi
 determinanten ikke er 1.
 
 \begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=1.1, >=Stealth]
-  % Define custom colors
-  \definecolor{basisBlue}{RGB}{30, 100, 180}
-  \definecolor{scaledGreen}{RGB}{20, 120, 95}
-  \definecolor{sumRed}{RGB}{190, 20, 60}
-  
-  % Basis vectors and scalars: change these to adjust the lattice & sum
-  \def\bxone{0.66}
-  \def\byone{1.33}   % b1 = (2/3, 4/3)
-  \def\bxtwo{1.5}
-  \def\bytwo{0.5}   % b2 = (3/2, 1/2)
-  
-  % Utregnet hvor (2,3) blir
-  \def\cOne{2.1}                      % scalar for b1
-  \def\cTwo{0.4}                      % scalar for b2
-  
-  % Compute endpoints
-  \pgfmathsetmacro{\vONEx}{\cOne*\bxone}
-  \pgfmathsetmacro{\vONEy}{\cOne*\byone}
-  \pgfmathsetmacro{\vTWOx}{\cTwo*\bxtwo}
-  \pgfmathsetmacro{\vTWOy}{\cTwo*\bytwo}
-  \pgfmathsetmacro{\sumX}{\vONEx + \vTWOx}
-  \pgfmathsetmacro{\sumY}{\vONEy + \vTWOy}
-  
-  % 1. Vårt nye koordinatsystem
-  \begin{scope}
-    \clip (-0.6,-0.5) rectangle (4,5);
-    % linjer parallelle med V og U
-    \begin{scope}[cm={\bxone,\byone,\bxtwo,\bytwo,(0,0)}]
-      \draw[step=1, gray!35, thin] (-1,-1) grid (5,5);
-    \end{scope}
-  \end{scope}
-    
-  % 2. De "gamle" linjene x og y
-  \draw[->, black!75] (-0.6,0) -- (4, 0) node[right] {$x$};
-  \draw[->, black!75] (0,-0.5) -- (0,4.5) node[above] {$y$};
-  % med veridier for referanse
-  \foreach \x in {1, 2, 3}
-  \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
-  \foreach \y in {1, 2, 3, 4}
-  \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
-  
-  % 4. De nye basisvektorene.
-  \draw[->, very thick, basisBlue] (0,0) -- (\bxone,\byone)
-  node[midway, left=3pt, basisBlue] {$\mathbf{b}_1$};
-  \draw[->, very thick, basisBlue] (0,0) -- (\bxtwo,\bytwo)
-  node[midway, below=3pt, basisBlue] {$\mathbf{b}_2$};
-  
-  % 5. Samme vektoren som tidligere
-  \draw[->, ultra thick, sumRed] (0,0) -- (\sumX,\sumY);
-  \fill[sumRed] (\sumX,\sumY) circle (2.2pt)
-  node[above right=2pt, black] {$\mathbf{c} = (2, 3)$};
-  
-  % Sum label
-  \node[above=6pt, sumRed, fill=white, inner sep=1pt] at (1.9, 1.55)
-  {$\frac{21}{10}\mathbf{b}_1 + \frac{2}{5}\mathbf{b}_2$};
-       
-  % Origin marker
-  \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};
-\end{tikzpicture}
-\caption{Vektorrom spent ut av to ikke-ortigonale vektorer
-  $\mathbf{b}_1, \mathbf{b}_2$ og $\vec{c} = \left(\frac{21}{10},\frac{2}{5}\right)$.}
+  \centering
+  \input{ikke-ortogonal-basis}
+  \caption{Vektorrom spent ut av to ikke-ortigonale vektorer
+    $\mathbf{b}_1, \mathbf{b}_2$ og $\vec{c} = \left(\frac{21}{10},\frac{2}{5}\right)$.}
 \label{fig:ikke-ortogonal}
 \end{figure}
 
@@ -313,7 +254,7 @@ basisvektorene $s \in \mathbb{R}$.  Dersom vi begrenser oss til
 $s \in \mathbb{Z}$  vil vi utelukkende få vektorer med verdier fra
 $\mathbb{Z}$ som $(2,3)$ men ikke $(\frac{4}{3},\frac{6}{5})$.
 Heller enn et \emph{kontinuerlig} vekttorrom får vi et \emph{diskrét}.
-I et diskrét vekttorrom må basisvektorene naturligvis også ha diskréte
+I et diskrét vekttorrom må basisvektorene naturligvis også ha diskréte 
 verdier.
 
 Begrensningen på valg av skalering påvirker ikke vektor\-rommenes
@@ -325,8 +266,9 @@ $\mathbb{Z}$ er også i $\mathbb{Z}$ ($3\times 4 = 12 \in \mathbb{Z}$).
 Konvertering mellom forskjellige basiser påvirkes heller ikke.  Vi
 multipliserer $B^{-1}$ på samme måte som med kontinuerlige vektorrom.
 
-Det enkleste eksempelet er standard basis $b_1=(1,0), b_2(0,1)$ men
-begrenset til skalering i $\mathbb{Z}$.
+Det enkleste eksempelet er standard basis $b_1=(1,0), b_2=(0,1)$ men
+begrenset til skalering i $\mathbb{Z}$.  Alle punkter
+$(i,j), i,f\in\mathbb{Z}$ er med i gitteret.
 
 Med to basisektorer $b_1=(1,2), b_2=(2,1)$ får vi 
 $$
@@ -335,78 +277,21 @@ $$
 $\mathbf{B}$ er altså en matrise hvor kolonnene representerer vektorer
 som spenner ut et vektorrom (ikke parallelle og ikke skalarer av
 hverandre).  Vi forutsetter at all skalering skjer med heltall.
-Det vil si
+
 \begin{definition}[Gitter]
   Gitteret $\mathcal{L}(\mathbf{B}) = \left\{ \mathbf{B}\mathbf{z}
   \mid \mathbf{z} \in \mathbb{Z}^n \right\}$.
 \end{definition}
+
+
 
 \begin{figure}[htbp]
   \centering
   % venstre 
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \begin{tikzpicture}[
-        scale=0.85,
-        latticepoint/.style={circle, fill=black!80!black, inner sep=2pt},
-        indexlabel/.style={font=\scriptsize, text=blue!80!black, fill=white, inner sep=1pt, above right=1.5pt}
-      ]
-
-      \definecolor{sumRed}{RGB}{190, 20, 60}
-      \definecolor{basisBlue}{RGB}{30, 100, 180}
-      
-      % 1. Faint background standard (orthogonal) coordinate grid
-      %\draw[help lines, color=gray!20, thin] (-2,-2) grid (7,7);
-      
-      % 2. Standard coordinate axes
-      % Origo (i sort)
-      \fill[black] (0,0) circle (2pt) node[below left] {$\mathbf{0}$};      
-      \draw[->, color=gray!60] (-1.5,0) -- (7,0) node[right, black] {$x$};
-      \draw[->, color=gray!60] (0,-1.5) -- (0,7) node[above, black]
-           {$y$};
-           
-      % med veridier for referanse
-      \foreach \x in {1, 2, 3, 4,6}
-      \draw (\x,0.05) -- (\x,-0.08) node[below] {$\x$};
-      \foreach \y in {2, 3, 5, 6}
-      \draw (0.05,\y) -- (-0.08,\y) node[left] {$\y$};
-
-      
-      % 3. Faint lattice grid lines generated by b1=(1,2) and b2=(2,1)
-      \begin{scope}
-        \clip (-1.5,-1.5) rectangle (7,7);
-        \foreach \i in {-6,...,8} {
-          % Lines parallel to b2 = (2,1)
-          \draw[blue!18, thin] (\i-8, 2*\i-4) -- (\i+8, 2*\i+4);
-          % Lines parallel to b1 = (1,2)
-          \draw[blue!18, thin] (2*\i-4, \i-8) -- (2*\i+4, \i+8);
-        }
-      \end{scope}
-
-      % 4. Plot discrete lattice points with their integer indices (a, b)
-      %    Each point sits at standard coordinate a*(1,2) + b*(2,1)
-      \foreach \a in {-4,...,6} {
-        \foreach \b in {-4,...,6} {
-          \pgfmathsetmacro{\px}{\a + 2*\b}
-          \pgfmathsetmacro{\py}{2*\a + \b}
-          \ifdim \px pt > -2.0pt \ifdim \px pt < 7.0pt
-          \ifdim \py pt > -2.0pt \ifdim \py pt < 7.0pt
-          \node[latticepoint] at (\px,\py) {};
-          \node[indexlabel] at (\px,\py) {$(\a,\b)$};
-          \fi\fi\fi\fi
-        }
-      }
-      % 5. De nye basisvektorene.
-      \draw[->, very thick, basisBlue] (0,0) -- (1,2)
-      node[midway, left, basisBlue] {$\mathbf{b}_1$};
-      \draw[->, very thick, basisBlue] (0,0) -- (2,1)
-      node[midway, above=1pt, basisBlue] {$\mathbf{b}_2$};
-
-      % Hvor referansevektoren ville landet
-      \fill[sumRed] (2,3) circle (2.2pt)
-      node[above right=2pt, sumRed] {$(2, 3)$};
-
-    \end{tikzpicture}    
+    %
+    input{gitter-med-punkter}
     \caption{Verdiene når basisvektorene er $b_1=(1,2), b_2=(2,1)$.}
     \label{fig:diskret-bare-noder}
   \end{subfigure}
@@ -414,65 +299,10 @@ Det vil si
   % høyre
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \begin{tikzpicture}[
-        scale=1.2,
-        >=Stealth,
-        vector/.style={thick, ->},
-        latticepoint/.style={circle, fill=blue!80!black, inner sep=2.2pt}
-      ]
-
-      % 1. Faint background standard (orthogonal) coordinate grid
-      \draw[help lines, color=gray!20, thin] (-1,-1) grid (4,4);
-      
-      % 2. Standard coordinate axes
-      \draw[->, color=gray!60] (-0.8,0) -- (3.8,0) node[right, black] {$x$};
-      \draw[->, color=gray!60] (0,-0.8) -- (0,3.8) node[above, black] {$y$};
-      
-      % 3. Lattice grid lines generated by b1=(1,2) and b2=(2,1)
-      \begin{scope}
-        \clip (-0.8,-0.8) rectangle (3.8,3.8);
-        \foreach \i in {-3,...,4} {
-          % Lines parallel to b2 = (2,1)
-          \draw[blue!18, thin] (\i-4, 2*\i-2) -- (\i+4, 2*\i+2);
-          % Lines parallel to b1 = (1,2)
-          \draw[blue!18, thin] (2*\i-2, \i-4) -- (2*\i+2, \i+4);
-        }
-      \end{scope}
-      
-      % 4. Plot valid discrete lattice points: a*(1,2) + b*(2,1)
-      \foreach \a in {-2,...,3} {
-        \foreach \b in {-2,...,3} {
-          \pgfmathsetmacro{\px}{\a + 2*\b}
-          \pgfmathsetmacro{\py}{2*\a + \b}
-          \ifdim \px pt > -0.9pt \ifdim \px pt < 3.8pt
-          \ifdim \py pt > -0.9pt \ifdim \py pt < 3.8pt
-          \node[latticepoint] at (\px,\py) {};
-          \fi\fi\fi\fi
-        }
-      }
-
-      % 5. Basis vectors from the origin
-      \draw[vector, blue!80!black, very thick] (0,0) -- (1,2)
-      node[midway, left=2pt] {$\mathbf{b}_1 = (1,2)$};
-      
-      \draw[vector, teal!80!black, very thick] (0,0) -- (2,1)
-      node[midway, below=2pt] {$\mathbf{b}_2 = (2,1)$};
-      
-      % 6. Dashed fractional path: (4/3)*b1 + (1/3)*b2 = (2,3)
-      \draw[vector, blue!60, dashed] (1,2) -- (1.333, 2.667);
-      \draw[vector, teal!80!black, dashed] (1.333, 2.667) -- (2,3)
-      node[midway, below right=-1pt, font=\footnotesize] {$+\frac{1}{3}\mathbf{b}_2$};
-
-      % 7. Target vector v = (2,3)  NOT a lattice point (hollow red circle)
-      \draw[vector, red!80!black, thick] (0,0) -- (2,3);
-      \node[circle, draw=red!80!black, fill=white, thick, inner sep=2.5pt] at (2,3) {};
-      \node[above right=2pt, red!80!black, fill=white, inner sep=1pt] at (2,3)
-      {$\mathbf{v} = (2,3) \notin \mathcal{L}$};
-
-      % 8. Origin label
-      \node[below left, gray!80!black] at (0,0) {$(0,0)$};
-    \end{tikzpicture}
-    \caption{Ikke mulig å nå $\mathbf{c}=(2,3)$}
+    %
+    \input{gitter-uten-punkter}
+    %
+    \caption{$\mathbf{c}=(2,3) \notin \mathcal{L}(B)$.}
     \label{fig: standard-kan-ikke nås}
   \end{subfigure}
   \caption{Diskrét vektorrom} 
@@ -487,7 +317,7 @@ heltall-koordinater som ikke kan nås.
 
 Når $\left|\det(\mathbf{B})\right| = 1$, da er basisvektorene
 ortogonale, og vil dekke alle punkter med koordinater som er heltall
-(som $2,3)$).
+(som $(2,3)$).
 Med basisektorene $b_1=(1,2), b_2=(2,1)$ får vi 
 $$
 B = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$$
@@ -499,7 +329,7 @@ $$
 
 Figur~\ref{fig:diskret-bare-noder} viser gitteret
 $$
-\mathbf{B}=\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
+\mathcal{L}(\mathbf{B})=\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
 $$
 og vi ser at vårt ``standard eksempel'' $\textbf{c}=(2,3)$ ikke er et
 gitterpunkt; vi skriver $(2, 3) \notin \mathcal{L}(\mathbf{B})$.  I
@@ -511,13 +341,13 @@ Figur~\ref{fig: standard-kan-ikke nås} ser vi at en
 \subsection {Konvertering mellom basisvektorer}
 %
 
-Om vi ønsker å finne et nytt sett med 
+Vi kanfinne et nytt sett med 
 med basisvektorer for \emph{det samme vektorrommet}. 
 Ethvert sett av lineært uavhengige og ikke parallelle vektorer i et
 vektorrom spenner ut det samme rommet; årsaken er at alle vektorer i
 et rom kan uttrykkes gjennom basisvektorene.
-AV grunner vi skal komme returnere til, kaller vi de to basisene vi
-bruke $B_{\text{god}}$ og  $B_{\text{dårlig}}$.
+Av grunner vi skal komme returnere til, kaller vi de to basisene vi
+bruker $\mathbf{B}_{\text{god}}$ og  $\mathbf{B}_{\text{dårlig}}$.
 
 At et vektorrom er diskrét påvirker ikke dette.  Ettersom skalering
 utelukkende skal skje med heltall må alle elementene i matrisen som
@@ -528,6 +358,7 @@ $\mathbf{v}$ formen
 $$
 \mathbf{v} = B\mathbf{z}, \mathbf{z} \in \mathbb{Z}^n
 $$
+
 Om vi nå setter opp en ny basis ved å multiplisere med $U$, en matrise som
 beskriver vektorer i samme rom (altså skaleringer og sammensetting av
 basisvektorene) som, fordi dette er et gitter, kun inneholder heltall:
@@ -542,41 +373,92 @@ $$
 \input{to-rektangler}
 
 I vårt eksempel med
-$B_{\text{god}} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$
+$$
+B_{\text{god}} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
+$$
 og en tilfeldig
-$U = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}$  får vi et nytt
-sett med basisvektorer: 
-$$
-B_{\text{dårlig}} = \begin{bmatrix} 7 & 4 \\ 8 & 5 \end{bmatrix}
-$$
-Disse to basisvektorene er vist i Figur~\ref{fig:rektangler}.
+\begin{equation}
+  U = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}
+  \label{eq:U}
+\end{equation}
+%
+får vi et nytt sett med basisvektorer: 
+\begin{align*}
+  B_{\text{dårlig}} &= \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
+  \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix} \\
+  &= \begin{bmatrix} 7 & 4 \\ 8 & 5 \end{bmatrix}
+\end{align*}
 
+For å verifisere at $B_{\text{god}}$ og $B_{\text{dårlig}}$ virkelig
+spenner ut samme gitter beregner vi først de to determinantene:
+%
+\begin{align*}
+  \mathbf{B}_{\text{god}} &= \begin{pmatrix} 1 & 2 \\ 2 &
+    1 \end{pmatrix}  \\
+  \det{B_\text{god}} &= (1)(1) - (2)(2) \\
+  &= -3
+\end{align*}
+og
+\begin{align*}
+  \mathbf{B}_{\text{dårlig }} &= \begin{pmatrix} 7 & 4 \\ 8 &
+    5 \end{pmatrix} \\
+  \det{B_\text{dårlig}} &= (4)(8) - (7)(5) = 32-35 \\
+  &= -3
+\end{align*}
+%
+\marginpar{Rekkefølgen på kolonnene er feil.  Finn ut hvor feilen ble introdusert.}
 
-%% Let s first verify that both bases generate the **exact same lattice** $\mathcal{L}$, and then run **Babai's Rounding Algorithm** on a target point $\mathbf{t}$ to show how the good basis snaps to the true closest point while the bad basis misses badly.
-
-%%  1. Checking Both Bases
-
-%% Put each basis into matrix columns:
-
-%% * **Good Basis:** $\mathbf{B}_{\text{good}} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
-%% * Determinant: $(1)(1) - (2)(2) = -3$ (area of fundamental parallelepiped = $3$).
-
-
-%% * **Bad Basis:** $\mathbf{B}_{\text{bad}} = \begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix}$
-%% * Determinant: $(4)(8) - (7)(5) = 32 - 35 = -3$ (same area = $3$).
-
-
-%% Because $\det(\mathbf{B}_{\text{good}}) = \det(\mathbf{B}_{\text{bad}}) = -3$, we can check the unimodular transformation matrix $\mathbf{U} = \mathbf{B}_{\text{good}}^{-1}\mathbf{B}_{\text{bad}}$:
-
-
-%% $$\mathbf{B}_{\text{good}}^{-1} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}, \qquad \mathbf{U} = -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix}\begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$$
-
-
-%% Since $\mathbf{U}$ has integer entries and $\det(\mathbf{U}) = 1$, both bases generate the **exact same lattice**.
-
-
+Deretter at $\mathbf{U} = \mathbf{B}_{\text{goo}}^{-1}\mathbf{B}_{\text{dårlig}}$:
+%
+\begin{align*}
+  \mathbf{B}_{\text{god}}^{-1} &= -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix} \\
+  \mathbf{U} &= -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 &
+  1 \end{pmatrix}\begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix} \\
+  &= \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}
+\end{align*}
 %
 %
+Vi ser at $U$ er lik den vi gav i~(\ref{eq:U}) på side~\pageref{eq:U}.
+
+Av grunner vi skal kommer tilbake til, er det nødvendig at vektorene i
+$B_{\text{dårlig}}$ er svært nær parallelle.  Det setter krav til $U$:
+\begin{itemize}
+\item Velg $p,q,r,s \in \mathbb{N}$ mye større enn $1$;
+\item slik at $p/r \approx q/s$, og
+\item $ps-qr = \pm1$ som sikrer at determinanten blir $±1$.
+\end{itemize}
+%
+Som illustrasjon kan vi bruke $U = \begin{pmatrix} 10 & 11 \\ 9 &
+  10 \end{pmatrix}$.
+Selv om ingen av disse tallene kan sies å være ``mye større enn 1''
+gir det
+$$
+B_{\text{dårlig}} = \begin{pmatrix} 1 & 2 \\ 2 &
+  1 \end{pmatrix} \begin{pmatrix} 10 & 11 \\ 9 & 10 \end{pmatrix}
+= \begin{pmatrix} 28 & 31 \\ 29 & 32 \end{pmatrix}{.}
+$$
+Ettersom $29/28 \approx 1.036$ og $32/31 \approx 1.032$ er
+forskjellen mellom dem $0.004$ radianer eller bare $\approx
+{0.10}^\circ$.
+Det vil knapt være synlig på en figur.
+
+Å verifisere $ps-qr = \pm 1$ er enkelt, men i realitetene skal vi
+operere på matriser som har hundrevis av dimensjoner.  Derfor, i
+praksis:
+\begin{itemize}
+\item Generere en $n\times n$ matrise $H$ som har $0$ i den øvre
+  trekanten, $\pm 1$ på  diagonalen, og tilfeldige heltall i den
+  nedre trekanten, og
+\item En $n\times n$ matrise $V$ som har $0$ i den nedre trekanten,
+  $\pm 1$ på  diagonalen, og tilfeldige heltall i den øvre trekanten.
+\end{itemize}
+Vi har at
+$$
+\det{H} = \det{V} = \det{HV} = 1{.}
+$$
+Vi setter $U = HV$ som sikrer at $\det{U} = 1$.
+
+
 
 \section{Beregninger i gitter}
 Før vi ser på selve kryptografien skal vi se på to problemer som er
