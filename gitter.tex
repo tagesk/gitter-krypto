@@ -138,7 +138,7 @@ andre.
 Vi kan konvertere fra det ``nye'' vektorrommet til det ``gamle'' ved å
 sette opp basisvektorene i en matrise:
 $$
-B_{\text{ny}} = \begin{bmatrix} v_{2x} & u_{2x} \\ v_{2y} & u_{2y} \end{bmatrix} =
+B_{\text{ny}} = \begin{bmatrix} v_{x} & u_{x} \\ v_{y} & u_{y} \end{bmatrix} =
 \begin{bmatrix} \frac{3}{2} & 0 \\ 0 & \frac{5}{2} \end{bmatrix}
 $$
 Om vi har en vektor $\vec{a}=(a_x, a_y)$ i det ``nye'' vektorrommet vil
@@ -291,8 +291,8 @@ hverandre).  Vi forutsetter at all skalering skjer med heltall.
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
     %
-    input{gitter-med-punkter}
-    \caption{Verdiene når basisvektorene er $b_1=(1,2), b_2=(2,1)$.}
+    \input{gitter-med-punkter}
+    \caption{Gitter med $b_1=(1,2), b_2=(2,1)$.}
     \label{fig:diskret-bare-noder}
   \end{subfigure}
   \hfill % fyll tomrommet
@@ -341,7 +341,7 @@ Figur~\ref{fig: standard-kan-ikke nås} ser vi at en
 \subsection {Konvertering mellom basisvektorer}
 %
 
-Vi kanfinne et nytt sett med 
+Vi kan finne et nytt sett med 
 med basisvektorer for \emph{det samme vektorrommet}. 
 Ethvert sett av lineært uavhengige og ikke parallelle vektorer i et
 vektorrom spenner ut det samme rommet; årsaken er at alle vektorer i
@@ -370,7 +370,16 @@ $$
 B_{\text{dårlig}}\mathbf{w} = B_{\text{god}}(U\mathbf{w})
 $$
 
-\input{to-rektangler}
+\begin{figure}[htbp]
+  \centering
+ \input{to-rektangler}
+  \caption{To basis for samme gitter}
+  \label{fig:rektangler}
+\end{figure}
+
+
+
+
 
 I vårt eksempel med
 $$
@@ -386,7 +395,7 @@ får vi et nytt sett med basisvektorer:
 \begin{align*}
   B_{\text{dårlig}} &= \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
   \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix} \\
-  &= \begin{bmatrix} 7 & 4 \\ 8 & 5 \end{bmatrix}
+  &= \begin{bmatrix} 4 & 5 \\ 7 & 8 \end{bmatrix}
 \end{align*}
 
 For å verifisere at $B_{\text{god}}$ og $B_{\text{dårlig}}$ virkelig
@@ -400,20 +409,19 @@ spenner ut samme gitter beregner vi først de to determinantene:
 \end{align*}
 og
 \begin{align*}
-  \mathbf{B}_{\text{dårlig }} &= \begin{pmatrix} 7 & 4 \\ 8 &
-    5 \end{pmatrix} \\
+  \mathbf{B}_{\text{dårlig }} &= \begin{pmatrix} 4 & 5 \\ 7 &
+    8 \end{pmatrix} \\
   \det{B_\text{dårlig}} &= (4)(8) - (7)(5) = 32-35 \\
   &= -3
 \end{align*}
 %
-\marginpar{Rekkefølgen på kolonnene er feil.  Finn ut hvor feilen ble introdusert.}
 
-Deretter at $\mathbf{U} = \mathbf{B}_{\text{goo}}^{-1}\mathbf{B}_{\text{dårlig}}$:
+Deretter at $\mathbf{U} = \mathbf{B}_{\text{god}}^{-1}\mathbf{B}_{\text{dårlig}}$:
 %
 \begin{align*}
   \mathbf{B}_{\text{god}}^{-1} &= -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 & 1 \end{pmatrix} \\
   \mathbf{U} &= -\frac{1}{3}\begin{pmatrix} 1 & -2 \\ -2 &
-  1 \end{pmatrix}\begin{pmatrix} 4 & 7 \\ 5 & 8 \end{pmatrix} \\
+  1 \end{pmatrix}\begin{pmatrix} 4 & 5 \\ 7 & 8 \end{pmatrix} \\
   &= \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}
 \end{align*}
 %
@@ -460,6 +468,7 @@ Vi setter $U = HV$ som sikrer at $\det{U} = 1$.
 
 
 
+
 \section{Beregninger i gitter}
 Før vi ser på selve kryptografien skal vi se på to problemer som er
 lette å formulere, men vanskelig å løse i et diskrét vektorrom med
@@ -488,20 +497,21 @@ lette å formulere, men vanskelig å løse i et diskrét vektorrom med
     \label{fig:korteste-vektor-dårlig}
   \end{subfigure}
   % For begge figurene
-  \caption {Korteste vektor med to forskjellige basisvektorer}
+  \caption {Korteste vektor med to forskjellige basisvektorer; de
+    samme som i Figur~\ref{fig:rektangler}.}
   \label{fig:korteste-vektor}
 \end{figure}
 
 I et kontinuerlig vektorrom gir det ikke mening å snakke om lengste
 eller korteste vektor.  Men i et gitter, og da i særdelehet et gitter
-med ortogonale basisvektorer, vil det være normalt at korteste vektor
-ikke er en av basisvektorene.  Prolemet å finne den kalles
+hvor basisvektorene ikke er ortogonale, der vil det være normalt at
+korteste vektor ikke er en av basisvektorene.  Prolemet å finne den kalles
 \emph{Shortest Vector Problem (SVP)}.
 
 I Figur~\ref{fig:korteste-vektor} ser vi ett og samme gitter i begge
 figurere, og derfor med samme korteste vektor,  men med
 $B_{\text{god}}$ i (\ref{fig:korteste-vektor-god}) og
-$B_{\text{dårlig}}$ i (\ref{fig:korteste-vektor-dårlig}). 
+$B_{\text{dårlig}}$ i (\ref{fig:korteste-vektor-dårlig}).
 
 er korteste vektor samme vektoren, men med denne basis har den  verdi
 $\vec{v} = (5, -3)$.  Jo smalere vinkel, jo høyere skalering.  
