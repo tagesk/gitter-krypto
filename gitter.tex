@@ -35,7 +35,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definisjon}[section] % Numbered by section (e.g., Definition 2.1)
 
-\title{Gitter-krypto}
+\title{Kvante-sikker gitter-krypto}
 \author{[TaSK]}
 \date{Utkast\\Januar 2027}
 
@@ -52,34 +52,41 @@ kvantemaskiner ikke lenger kan betraktes som kun teoretiske
 konstruksjoner, multiplisert med effekten av KI på matematiske
 problemer.
 
-Klassisk asymetrisk kryptografi er basert på
-diskret logaritmer over tallkropper (D-H, ElGamal) eller elliptiske
-kurver (ECC), eller på faktorisering (RSA).  Alle hviler på antagelser
-man ikke 
+Klassisk asymetrisk kryptografi er basert på diskret logaritmer over
+tallkropper (D-H, ElGamal) eller elliptiske kurver (ECC), eller på
+faktorisering (RSA).  Alle hviler på antagelser man ikke 
 forstår hvorfor man ikke kan (mot)bevise.
+
+Alternativt: Faktorisering er vanskelig i det generelle tilfellet,
+svært vanskelig i noen tilfeller, men lett i andre.  Når man genererer
+opp primtall og multipliserer det kan man ikke vite om akkurat dét
+primtallet avslører en svakhet.  Årsaken er at alle betraktninger om
+kompleksitet er knyttet til de vanskeligste instansene.  Vi skal
+returnere til dette.
 
 De matematiske problemene som ligger til grunn for asymetrisk
 kryptografi er basert på at det finnes en skjult, indre struktur som
 er ``usynlig'' fordi den er ``svak'' i forhold til størrelsen på
 tallkroppen.  Shors algoritme bruker Quantum Fourier Transformasjon
-til å bringe strukturen (signalet) frem.
+til å bringe strukturen (signalet) frem.  Det magiske ordet her er
+\emph{quantum}.
 
 Symmetrisk kryptografi, derimot, synes ikke å være truet på noen
 interessant måte av kvantemaskiner.  Algoritmene fokuserer på å
 ``tynne ut'' informasjonen uten noen algebraisk struktur.  Komplett
 søk av løsningsrommet er (fremdeles) eneste kjente fremgangsmåte.  Grovers
 algoritme~\cite{Grover1996} halverer riktignok løsningsrommet (målt i
-bit) men det er beregningsmessig billig å gå fra \textsc{AES-128} til
-\textsc{AES-256}.
+bit) men det er beregningsmessig billig å gå fra \textsc{Aes-128} til
+\textsc{Aes-256}.
 
-Det vi ønsker er å bygge asymetrisk kryptografi på problemer som er
-``vanskelige'' på grunn av sin størrelse, ikke på grunn av (skjulte)
-algebraiske 
-egenskaper.  En annen mulighet er
-gitter-krypto\footnote{\textit{Lattice-based cryptography} på 
-engelsk.} Det er teknikk basert på spørsmål som stilles i kontekst av
-vektorrom med ikke-ortogonale, diskét basisvektorer.
-
+For å sikre oss mot utviklingen innen kvanteberegninger ønsker vi å
+bygge asymetrisk kryptografi på problemer som er ``vanskelige'' på
+grunn av sin størrelse, ikke på grunn av (skjulte) algebraiske
+egenskaper.
+En mulighet er gitter-krypto\footnote{\textit{Lattice-based
+  cryptography} på engelsk.} Det er teknikk basert på spørsmål som
+stilles i kontekst av vektorrom med ikke-ortogonale, diskét
+basisvektorer.
 
 %
 %
@@ -467,8 +474,6 @@ $$
 Vi setter $U = HV$ som sikrer at $\det{U} = 1$.
 
 
-
-
 \section{Beregninger i gitter}
 Før vi ser på selve kryptografien skal vi se på to problemer som er
 lette å formulere, men vanskelig å løse i et diskrét vektorrom med
@@ -740,11 +745,9 @@ to krypteringer av samme $m$ være forskjellig.  Det vil si
 $m+e_1 \neq m+e_2$.  Denne typen kryptografi er derfor egnet til å
 støtte \emph{zero knowledge}-protokoller.
 
-
-
 %
 %
-\section{Konklusjoner}
+\subsection{Konklusjoner}
 %
 
 I teorien er beregninger i ett (1) vektorrom identiske uavhengig av
@@ -761,6 +764,48 @@ Både \emph{Nærmeste
 Vektor}~\cite{van1981another,arora1997hardness,micciancio2002complexity}
 og \emph{Nærmeste vektor}~\cite{ajtai1998shortest} er \textsc{NP-hard}.
 Legg merke til at det er subtile kompleksitets-teoretiske nyanser!
+
+
+\section{Learning with errors}
+
+Selv om de konseptuelt er enkle og derfor egner seg som innledning er
+\emph{korteste vector} og \emph{korteste avstand} ikke egnet for å
+bygge kryptografi.  Det er to årsaker:  Den ene er setningen ``ingen
+kjent metode''; det er ikke er tilstrekkelig.  Videre, som med
+\textsc{Factor} er det ikke mulig å være sikker på at de tre gruppene
+``vanskelig'', ``gjennomsnitt'', og ``lett'' ikke flyter over i
+hverandre; vi ønsker, som situasjonen er med \textsc{Aes} og andre
+symmetriske kryprografisk teknologi, at det ikke finnes ``svake
+nøkler''.  Enhver tilfeldig generert nøkkel er like god (som, for å si
+det forsiktig, ikke er tilfellet med faktorering).
+
+I snart 20 år har det vært kjent at man kan knytte (sett av) problemer
+sammen~\cite{regev2009lattices}.  Idéen er å ``redusere'' en klasse
+til en annen; gjerne slik at kvanteberegninger kan løse den ene
+klassen.
+
+I faktorering (\textsc{Rsa}) og diskrete logaritmer (\textsc{Dsa} og
+\textsc{Ecc}) er det ingen kjent måte å skille de som er på
+gjennomsnittet og de som er vanskelig.
+
+La oss anta vi har en klasse av problemer som er svært vanskelig i det
+alminnelige tilfellet (tilfeldig valgt); la oss kalle settet av
+problemer av denne typen for $\mathcal{A}$.
+La oss videre anta at det finnes et sett av problemer $\mathcal{B}$,
+hvor et tilfeldig valgt problem kan løses i de fleste tilfellene.
+
+Anta så at det finnes en algoritme som konverterer et problem fra
+$\mathcal{A}$  til et problem fra $\mathcal{B}$, slik at resultatet
+``ser ut'' som en typisk, tilfeldig generert instans av et problem i
+klassen $\mathcal{B}$.
+
+Det skaper en selvmotsigelse: Om noen (mange) problemer i $\mathcal{A}$
+er ``uløselige'', og det finnes en algoritme til $\mathcal{B}$, da må
+også problemene i $\mathcal{A}$ være ``lette'' å løse.  Konklusjonen er
+at dersom en slik ``reduksjon'' finnes, da må problemene i
+$\mathcal{B}$ være like vanskelige som de i $\mathcal{A}$.
+
+
 
 
 \bibliographystyle{plain}
