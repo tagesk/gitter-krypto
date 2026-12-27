@@ -887,6 +887,26 @@ Vi ser at \textsc{Lwe} kan \emph{reduseres} til nærmeste vektor, som
 beskrevet i Seksjon~\ref{sec-average}.
 
 
+Generering av hemmelig nøkkel er fire trinn:
+\begin{enumerate}
+\item Bestem antall dimensjoner (basisvektorer) $n$ som skal brukes på 
+  denne nøkkelen 
+\item Velg en vektor med tilfeldige tall $\mathbf{s} \in
+  \mathbb{Z}_q^n$ hvor $n$ er bestemt i forrige trinn.  Dette er en
+  private nøkkelen.  Legg merke til hvor mye enklere (lettere å
+  forstå) dette er enn å generere en nøkkel i, for eksempel
+  \textsc{Rsa};
+\item  Bestemt hvor mange eksempler $l$ på likninger som skal
+  brukeselg, og lag en matrise $\mathbf{A} \in \mathbb{Z}_q^{m \times
+    n}$ med tilfeldige tall;
+\item Lag en matrise $\mathbf{e} \in \mathbb{Z}_q^m$ med ``støy'' som
+  skal introduseres i $\mathbf{A}$, og
+\item Beregn $\mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e} \pmod q$.
+\end{enumerate}
+%
+Den offentlige nøkkelen er $(\mathbf{A}, \mathbf{b})$.
+
+
 %
 \subsubsection{Generering av nøkler}
 Som eksempel, la oss begrense antall dimensjoner til $n=2$ og
@@ -929,7 +949,7 @@ Fordi elementene i $\mathbf{A}$ er tilfeldige heltall, akkurat som
 elementene i $\mathbf{e}$, og batre brukes én gang,  kan Alice
 generere så mange eksempler det måtte være behov for.
 
-Vi får da at 
+Vi får at
 $$
 \mathbf{b} = \begin{pmatrix} 6 \\ 3 \\ 0 \\ 1 \end{pmatrix}
 $$
