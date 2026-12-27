@@ -765,8 +765,9 @@ Vektor}~\cite{van1981another,arora1997hardness,micciancio2002complexity}
 og \emph{Nærmeste vektor}~\cite{ajtai1998shortest} er \textsc{NP-hard}.
 Legg merke til at det er subtile kompleksitets-teoretiske nyanser!
 
-
-\section{Learning with errors}
+%
+%
+\section{Lett, gjennomsnittlig, og vanskelig}
 
 Selv om de konseptuelt er enkle og derfor egner seg som innledning er
 \emph{korteste vector} og \emph{korteste avstand} ikke egnet for å
@@ -778,11 +779,6 @@ hverandre; vi ønsker, som situasjonen er med \textsc{Aes} og andre
 symmetriske kryprografisk teknologi, at det ikke finnes ``svake
 nøkler''.  Enhver tilfeldig generert nøkkel er like god (som, for å si
 det forsiktig, ikke er tilfellet med faktorering).
-
-I snart 20 år har det vært kjent at man kan knytte (sett av) problemer
-sammen~\cite{regev2009lattices}.  Idéen er å ``redusere'' en klasse
-til en annen; gjerne slik at kvanteberegninger kan løse den ene
-klassen.
 
 I faktorering (\textsc{Rsa}) og diskrete logaritmer (\textsc{Dsa} og
 \textsc{Ecc}) er det ingen kjent måte å skille de som er på
@@ -805,8 +801,44 @@ også problemene i $\mathcal{A}$ være ``lette'' å løse.  Konklusjonen er
 at dersom en slik ``reduksjon'' finnes, da må problemene i
 $\mathcal{B}$ være like vanskelige som de i $\mathcal{A}$.
 
+I snart 20 år har det vært kjent at man kan knytte (sett av) problemer
+sammen~\cite{regev2009lattices} på denne måten.  Idéen er å
+``redusere'' en klasse til en annen.  Dersom kvantmaskiner ikke kan
+løse problemer i $\mathcal{A}$, og det finnes en ``reduksjon'', da vil
+ikke kvantemaskiner kunne løse problemer i $\mathcal{B}$ heller.
+
+Dette skal vi komme tilbake til.
 
 
+%
+%
+\section{Learning with errors}
+%
+
+%
+%
+\subsection {Matriser modulo et primtall}
+%
+Akkurat som vi kan lage tallkroppen $\mathbb{Z}_p$ kan vi ha vektorer
+begrenseet på samme måte:
+$$
+\mathbf{v} = \begin{pmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{pmatrix}
+\in \mathbb{Z}_q^n
+$$
+Operasjoner på slike vektorer (og matriser) er som normalt, bare at vi
+bruker modulo $p$ i hvert steg.  I særdeleshet fungerer skalering og
+prikkproduktet som vi forventer.  Det som ikke uten videre gir mening,
+er distanse.  Lengder måles mot $0$, slik at $|1|=|p-1| = 1$.
+
+Fordi alle primtll er odde, kan vi representere $\mathbb{Z}_p$ som
+intervallet
+$\left(-\frac{p}{2}, \frac{p}{2}\right)$.
+\emph{Skal være med andre paranteser}
+Lengden på vektoren er da verdien (med $0$ i ``midten'').
+
+En viktig grunn til å bruke vektorer modulo et primtall, er at
+skalarer da ikke vokser uten grense, som igjen sikrer at
+krypteringsnøkler *ikke varierer i størrelse (ut over representasjon).
 
 \bibliographystyle{plain}
 \bibliography{gitter}
