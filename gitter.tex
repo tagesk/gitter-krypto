@@ -554,6 +554,7 @@ basisvektorene er det tungt.
 %
 %
 \subsection{nærmeste}
+\label{sec:nærmeste}
 %
 
 \begin{figure}[htbp]
@@ -768,7 +769,7 @@ Legg merke til at det er subtile kompleksitets-teoretiske nyanser!
 %
 %
 \section{Lett, gjennomsnittlig, og vanskelig}
-
+\label{sec-average}
 Selv om de konseptuelt er enkle og derfor egner seg som innledning er
 \emph{korteste vector} og \emph{korteste avstand} ikke egnet for å
 bygge kryptografi.  Det er to årsaker:  Den ene er setningen ``ingen
@@ -839,6 +840,111 @@ Lengden på vektoren er da verdien (med $0$ i ``midten'').
 En viktig grunn til å bruke vektorer modulo et primtall, er at
 skalarer da ikke vokser uten grense, som igjen sikrer at
 krypteringsnøkler *ikke varierer i størrelse (ut over representasjon).
+
+%
+%
+\subsection{Likninger med støy}
+
+På engelsk kalles dette feltet  \emph{Learning with
+errors}. Det er analogi fra maskinlæring, hvor oppgaven er å 
+finne indre struktur i møte med støy.  Rett (i betydningen riktig)
+oversatt blir det noe slikt som ``finne innhold i likinger med støy''.
+Tro mot litteraturen kaller vi løsningen \textsc{Lwe}.
+
+Velg en hemmelig vektor $\mathbf{s} \in \mathbb{Z}_q^n$ (hvor $q$ er
+prim) og lag et sett med likinger:
+$$
+\begin{aligned} \langle \mathbf{a}_1, \mathbf{s} \rangle &= b_1 \pmod
+  q \\ \langle \mathbf{a}_2, \mathbf{s} \rangle &= b_2 \pmod q
+  \\ &\ \ \vdots \\ \langle \mathbf{a}_m, \mathbf{s} \rangle &= b_m
+  \pmod q \end{aligned}
+$$
+%
+Om disse settes opp som en matrise $\mathbf{b} = \mathbf{A}\mathbf{s}
+\pmod q$ er det enkelt å finne $\mathbf{s}$ med Gauss' metode.
+
+Dersom vi imidlertid legger til litt støy, slik at $b = As + e$, hvor
+$e$ er støy, en liten avstand på lik linje med det vi gjorde i
+Seksjon~\ref{sec:nærmeste}, da vil ikke Gauss' metode føre frem.  I
+særdeleshet: hver gang vi eliminerer en variabel akkumulerer vi støy
+slik at feil en blir stadig større.  Videre, fordi vi opererer modulo
+et primtall ser alle verdier strukturelt like ut (store og små verdier
+varierer ikke lenger i sin avstand til Origo).
+
+\begin{definition}[\textsc{Lwe}]
+  Gitt en samling av $\mathbf{A}$ og $b=\mathbf{A}s+e \pmod q$, finn $s$.
+\end{definition}
+
+Dersom vi betrakter $\mathbf{A}$ som basisvektorer, da er
+$$
+\mathcal{L}(\mathbf{A}) = \left\{ \mathbf{A}\mathbf{s} \bmod q :
+\mathbf{s} \in \mathbb{Z}_q^n \right\}
+$$
+et gitter.  Vektoren  $\mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e}
+\pmod q$ er et punkt $\mathbf{e}$ bortenfor gitter-punktet
+$\mathbf{A}\mathbf{s}$.
+Vi ser at \textsc{Lwe} kan \emph{reduseres} til nærmeste vektor, som
+beskrevet i Seksjon~\ref{sec-average}.
+
+
+%
+\subsubsection{Generering av nøkler}
+Som eksempel, la oss begrense antall dimensjoner til $n=2$ og
+antall likninger til $l=4$, og moduls (primtallet) til $q=17$; når 
+$q=17$ da er største verdi $\pm \lfloor q/2 \rfloor = 8$.
+
+Vår venninne Alice velger en tilfeldig vektor i $\mathbb{Z}^2_{17}$:
+\begin{equation*}
+  \mathbf{s} = \begin{pmatrix} 5 \\ 3 \end{pmatrix}
+\end{equation*}
+%
+og en matrise $\mathbf{A}$ i  $l\times n = 4 \times 2$ matrix in
+$\mathbb{Z}_{17}^{4 \times 2}$:
+
+$$
+\mathbf{A} = \begin{pmatrix} 2 & 4 \\ 7 & 1 \\ 10 & 6 \\ 3 &
+  12 \end{pmatrix}
+$$
+Og, til slutt, en matrise $l \times 1$ med feil (for eksempel fra
+$\{-1, 0, 1\}$):
+$$
+\mathbf{e} = \begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix}
+$$
+
+Fra disse tre kan vi beregne de $l$ verdiene i $\mathbf{b}$ som er
+$\mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e} \pmod{17}$:
+%
+\begin{enumerate}
+\item
+  $(2)(5) + (4)(3) + 1 = 10 + 12 + 1 = 23 \equiv \mathbf{6} \pmod{17}$
+\item
+  $(7)(5) + (1)(3) - 1 = 35 + 3 - 1 = 37 \equiv \mathbf{3} \pmod{17}$
+\item
+  $(10)(5) + (6)(3) + 0 = 50 + 18 + 0 = 68 \equiv \mathbf{0} \pmod{17}$
+\item
+  $(3)(5) + (12)(3) + 1 = 15 + 36 + 1 = 52 \equiv \mathbf{1}
+  \pmod{17}$
+\end{enumerate}
+Fordi elementene i $\mathbf{A}$ er tilfeldige heltall, akkurat som
+elementene i $\mathbf{e}$, og batre brukes én gang,  kan Alice
+generere så mange eksempler det måtte være behov for.
+
+Vi får da at 
+$$
+\mathbf{b} = \begin{pmatrix} 6 \\ 3 \\ 0 \\ 1 \end{pmatrix}
+$$
+Den offentlige nøkkelen til Alice er paret $(\mathbf{A}, \mathbf{b})$
+mens hennes hemmelige nøkkel er  $\mathbf{s} = (5, 3)^T$.
+
+\subsubsection{Kryptering}
+
+
+  
+Strukturelt er dette en instans av \emph{nærmeste vektor}.  Kolonnene
+i $\mathbf{A}$ 
+
+
+
 
 \bibliographystyle{plain}
 \bibliography{gitter}
