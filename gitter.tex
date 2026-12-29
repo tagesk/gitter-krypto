@@ -1046,7 +1046,93 @@ $\mathbf{r}$ til å være $\mathbf{e}^T\mathbf{r} = e_1 + e_3 + e_4 = 1
 
 \subsubsection{Konklusjon}
 
-Strukturelt er dette en instans av \emph{nærmeste vektor}.  Kolonnene i $\mathbf{A}$ 
+Strukturelt er dette en instans av \emph{nærmeste vektor}.
+
+ToDo: Beskrive beviset.
+
+
+
+\section{Abstrakt algebra}
+
+Tall er enkle å ha med å gjøre.  Det er fordi de bare har én
+egenskaper: Størrelse ($a$ kan kun være større, lik, eller mindre enn
+$b$).  Størrelsen gir en ordning.  Vi kjenner settene $\mathbb{N}$,
+$\mathbb{Z}$, og $\mathbb{R}$.
+
+Basert på tallene har vi laget noen konstuksjoner.  De har vist seg å
+være nyttige:
+%
+\begin{description}
+\item [Abelsk gruppe] Kombinasjonen av et sett $\mathcal{G}$ og én (1)
+  operasjon $\star$ (som vi ofte skriver som $+$ eller $\times$) som
+  sammen har fire egenskaper:
+  
+  \begin{description}
+  \item [Lukket] To elementer fra $\mathcal{G}$ kombinert med
+    operasjonen er fremdeles i $\mathcal{G}$;
+  \item [Assisiativ:] $(a\star b)\star c = a\star(b\star c)$;
+  \item [Identitet:] Det finnes et element $e\in\mathcal{G}$ slik at
+    $a \star e = e \star a = a$.  For eksempel $0$ under addisjon
+    eller $1$ under multiplikasjon;
+  \item [Invers:] Alle elementer $a$ i $\mathcal{G}$ har en invers $a^{-1}$
+    slik at $a\star a^{-1} = e$.  For eksempel $3 + (-3) = 0$ under
+    addisjon og $5 \cdot \frac{1}{5} = 1$ under multiplikasjon.
+  \end{description}
+  
+\item [Ring:] En Abelsk gruppe under addisjon som også har
+  multiplikasjon, med hvert sitt element for identitet, og hvor 
+  multiplikasjon har presedent over addisjon ($a \cdot (b + c) = a
+  \cdot b + a \cdot c$).
+\item [Kropp:] En ring hvor også multiplikasjonen har invers.
+  Velkjente tallkropper er $\mathbb{Q}$ og $\mathbb{R}$.  Vi har
+  nevnt $\mathbb{Z}_p$ når $p$ er primtall; i $\mathbb{Z}_{17}$ er
+  $3^{-1} = 6$ fordi $3 \times 6 = 18 \equiv 1 \pmod{17}$.
+\item [Modul:] Et vektorrom (eller noe som oppfører seg som et
+  vektorrom) hvor skalarene kommer fra en ring (og ikke en kropp).
+  For oss er det naturlige eksempelet et gitter
+  $\mathcal{L}(\mathbf{B})$  basert på to   basisvektorer
+  $\mathbf{b}_1, \mathbf{b}_2 \in \mathbb{R}^2$, hvor $\mathcal{L} =
+  \{ a_1 \mathbf{b}_1 + a_2 \mathbf{b}_2 \mid a_1, a_2 \in \mathbb{Z}
+  \}$.  I dette eksempelet er en \emph{modul} ikke et (generelt)
+  vektorrom (hele planet) men ``bare'' et gitter.
+\end{description}
+
+%
+%
+\subsection{Polynomer}
+%
+
+Det er ikke bare tallene som kan adderes og multipliseres.  Relevant
+for oss er at det kan man også gjøre med polynomer.  I beskrivelsen av
+ringer og kropper var vi nøye med å si ``et sett'', og så fokusere på
+operasjonene.  Polynomer på formen $a^n + b_1a^{n-1} + b_2a^{n-2}
+\cdots a^2 + a + c$ kan man legge sammen, subtrahere, og multiplisere
+med hverandre.
+
+Ved addisjon fungerer polynomet $0$ som identitet og $-p(x)$ er den
+inverse av $p(x)$.  Under multiplikasjon er det $1$ som gjør nytten
+som identitet, men her er det ingen garanti om divisjon; på samme måte
+som i ringen $\mathbb{Z}$ hvor $1,2 \in \mathbb{Z}, \frac{1}{2} \notin
+\mathbb{Z}$.
+
+
+
+
+
+%
+%
+\section {ML-KEM}
+
+ML-KEM er standardisert av NIST for kryptering.
+
+
+\subsection{Motivasjon}
+
+Det er to store problemer med \textsc{Lwe}, og det er ytelse i både
+tid og rom.  For å være sikker bør matrisen med tilfeldige tall
+$\mathbf{A} = \mathbb{Z}^{m \times n}$ ha $n=512$ eller større.  En
+integer tar opp minst to bytes, kanskje mer enn fire.  Hver nøkkel
+blir flere kilobytes stor, og operasjoner på dem tilsvarende trege.
 
 
 
