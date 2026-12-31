@@ -1206,7 +1206,9 @@ notasjonen $\mathbb{Z}_p[x]$.
 %
 %
 \subsection{Reduserbare polynomer}
+\label{sec:resuserbare}
 %
+
 I $\mathbb{R}$ kan ikke $x^2+1$ faktoriseres til $(x-r_1)(x-r_2), r_i
 \in \mathbb{R}$.  Det vil si at når konteksten polynomer i
 $\mathbb{R}$ kan vi se på $x^2+1$ som et ``primtall''. 
@@ -1240,15 +1242,36 @@ Når vi opererer i $\mathbb{Z}_{17}$ så er $8+9 \equiv 0 \pmod 17$.
 Det betyr at $g(x)(8+9) \equiv 0 \pmod 17$.  På sammen måte, i
 $\mathbb{Z}_p[x]/(x^n+1)$ vil $g(x)(x^n+1) \equiv 0 (\mod x^n+1)$.
 
-x
+Vanligvis, om vi kan si noe slikt, så representerer tallet $0$
+konseptet \emph{null}.  I en rikere omgivelse som
+$\mathbb{Z}_p[x]/(x^n+1)$  vil et helt sett av polynomer ``være''
+null, i betydningen at multiplikasjon med dem $\equiv 0$.  Elementer
+av settet $\not=0$ men har samme effekten som $0$.; ordet vi bruker er
+\emph{ideal}.
 
+Når vi tenker på heltall modulo et primtall $q$, altså $\mathbb{Z}_q =
+\mathbb{Z} / (q)$, da er idealet (``nullene''),  $(q) = \{\dots, -2q,
+-q, 0, q, 2q, \dots\}$.  I $R_p = \mathbb{Z}_p[x]/(x^n+1)$ vil idealet
+(``nullene'') være alle multipler av modulo:
+$$
+\{\, g(x)(x^n + 1) \mid g(x) \in \mathbb{Z}_q[x] \,\}{.}
+$$
 
+Satt sammen skaper vi oss en algebraisk omgivelse med to
+``parallelle'' modulo.  Først med $p$ for koeffisientene, og deretter
+med $(x^n + 1)$ for polynomene.
 
+Videre, som vi så i seksjon~\ref{sec:resuserbare}, i de tilfellene
+hvor polynomet vi bruker som modulo er redusertbart $x^n + 1 \equiv
+g(x)h(x) \pmod q$, da får vi to polynomer som ikke er med i idealet
+(altså ikke ''null''), men hvor produktet $g(x)h(x)$ er $0$ in $R_q$.
 
 
 %
 %
 \section {ML-KEM}
+
+
 
 ML-KEM er standardisert av NIST for kryptering.
 
