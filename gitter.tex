@@ -475,6 +475,7 @@ Vi setter $U = HV$ som sikrer at $\det{U} = 1$.
 
 
 \section{Beregninger i gitter}
+\label{sec:beregninger-gitter}
 Før vi ser på selve kryptografien skal vi se på to problemer som er
 lette å formulere, men vanskelig å løse i et diskrét vektorrom med
 ``dårlig'' basis, nemlig \emph{Korteste vektor} og \emph{Nærmeste vektor}.
@@ -1082,7 +1083,8 @@ være nyttige:
 \item [Ring:] En Abelsk gruppe under addisjon som også har
   multiplikasjon, med hvert sitt element for identitet, og hvor 
   multiplikasjon har presedent over addisjon ($a \cdot (b + c) = a
-  \cdot b + a \cdot c$).
+  \cdot b + a \cdot c$).  Legg merke til at satt sammen kreves det at
+  addisjon har en invers, men ikke multiplikasjon;
 \item [Kropp:] En ring hvor også multiplikasjonen har invers.
   Velkjente tallkropper er $\mathbb{Q}$ og $\mathbb{R}$.  Vi har
   nevnt $\mathbb{Z}_p$ når $p$ er primtall; i $\mathbb{Z}_{17}$ er
@@ -1097,26 +1099,55 @@ være nyttige:
   vektorrom (hele planet) men ``bare'' et gitter.
 \end{description}
 
+Selv om vi har til vane å tenke på tall når vi
+sier ``addisjon'' gjøres det ingen antagelser om \emph{hva} som legges
+sammen.  Fokus er på operasjonenes natur heller enn objektenes.
+
 %
 %
 \subsection{Polynomer}
 %
 
-Det er ikke bare tallene som kan adderes og multipliseres.  Relevant
-for oss er at det kan man også gjøre med polynomer.  I beskrivelsen av
-ringer og kropper var vi nøye med å si ``et sett'', og så fokusere på
-operasjonene.  Polynomer på formen $a^n + b_1a^{n-1} + b_2a^{n-2}
-\cdots a^2 + a + c$ kan man legge sammen, subtrahere, og multiplisere
+I beskrivelsen av ringer og kropper var vi nøye med å si ``et sett'',
+og så fokusere på operasjonene.  Polynomer på formen $a^n + b_1a^{n-1} + b_2a^{n-2}
+\cdots b_{n-1}a^2 + b_na + c$ kan man legge sammen, subtrahere, og multiplisere
 med hverandre.
 
 Ved addisjon fungerer polynomet $0$ som identitet og $-p(x)$ er den
 inverse av $p(x)$.  Under multiplikasjon er det $1$ som gjør nytten
-som identitet, men her er det ingen garanti om divisjon; på samme måte
-som i ringen $\mathbb{Z}$ hvor $1,2 \in \mathbb{Z}, \frac{1}{2} \notin
-\mathbb{Z}$.
+som identitet.  Fordu polynomer er en ring, og ikke en kropp,  er det
+ingen garanti om divisjon.  Om vi bruker ringen $\mathbb{Z}$ som
+eksempel hvor $2,4 \in mathbb{Z}, \frac{4}{2} \in \mathbb{Z}$ mens
+$1,2 \in \mathbb{Z}, \frac{1}{2} \notin \mathbb{Z}$.
 
+Fordi man kan multiplisere polynomer kan de fungere som skalar.
+Kravet til en skalar er at den kan multipliseres ``inn'' i
+objektet. Det vil si at vi kan skalere vektorer (i et vektorrom) med
+polynomer\footnote{Det er ikke uten grunn dette kapittelet heter
+abstrakt algebra.}.  Vi kan i denne konteksten ikke tenke på polynomer
+som ``funksjoner'' og ``grafer'', men som matematiske objekter med
+egenskaper.
 
+Tallene har, som sagt, bare én egenskap (størrelse).  Polynomer er mye
+rikere, til tross for at operasjonene de kan inngå i (addisjon,
+multiplikasjon) er metodisk like.  Fordi objektene i seg selv er
+rikere blir den algebraiske omgivelsen de inngår i også rikere.
 
+På samme måte som vi i $\mathbb{Z}_p$ bruker modulo for å beholde alle
+operasjoner, men begrense størrelsen kan vi holde størrelsen på
+polynomer nede når de multipliseres.
+
+%
+%
+\subsection{Ringen $R_q$}
+
+Som vi så i Kapittel~\ref{sec:beregninger-gitter} blir lett
+vanskeligere når vi legger begrensninger på hvordan operasjoner (som
+multiplikasjon) skal realiseres.  Men skulle tro at når omgivelsen
+blir ``trangere'' da blir også løsningene lettere å nå, men slik synes
+det ikke å være.
+
+Vi skal sette sammen 
 
 
 %
