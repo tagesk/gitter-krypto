@@ -483,6 +483,7 @@ lette å formulere, men vanskelig å løse i et diskrét vektorrom med
 %
 %
 \subsection{Korteste vektor}
+\label{sec_korteste-vektor}
 %
 
 \begin{figure}[htbp]
@@ -524,7 +525,7 @@ gode basisen er verdien $v_{\text{god}} = (1, -1)$ mens
 $v_{\text{dårlig}} = (5, -3)$. 
 
 Eneste kjente måte å finne korteste vektor er å regne ut lengden av
-alle vektorer $v_{\text{dårlig}}=(i,j), i,j = 0, 1, 2, 3\cdots$ i
+alle vektorer $v_{\text{dårlig}}=(i,j), i,j = 0, 1, 2, 3\dots$ i
 spiraler rundt ${(0,0}_{\text{dårlig}}$.  Jo lenger ``borte'' fra
 Origo man starter, jo flere runder må man gå i spiralen for å være
 sikker på at man har funnet den korteste.
@@ -845,6 +846,7 @@ krypteringsnøkler *ikke varierer i størrelse (ut over representasjon).
 %
 %
 \subsection{Likninger med støy}
+\label{sec:likninger-med-støy}
 
 På engelsk kalles dette feltet  \emph{Learning with
 errors}. Det er analogi fra maskinlæring, hvor oppgaven er å 
@@ -890,6 +892,7 @@ beskrevet i Seksjon~\ref{sec-average}.
 %
 %
 \subsubsection{Generering av nøkler}
+\label{subsec:generering-av-nøkler}
 
 Generering av hemmelig nøkkel er fire trinn:
 \begin{enumerate}
@@ -909,8 +912,6 @@ Generering av hemmelig nøkkel er fire trinn:
 \end{enumerate}
 %
 Den offentlige nøkkelen er $(\mathbf{A}, \mathbf{b})$.
-
-
 
 Som eksempel, la oss begrense antall dimensjoner til $n=2$ og
 antall likninger til $l=4$, og moduls (primtallet) til $q=17$; når 
@@ -998,6 +999,7 @@ $l=4$:
     \\ 12 \end{pmatrix} = \begin{pmatrix} 15 \\ 22 \end{pmatrix}
   \equiv \begin{pmatrix} 15 \\ 5 \end{pmatrix} \pmod{17}
   $$
+  XXX
 \item Han beregner så $v = \mathbf{b}^T\mathbf{r} + \lfloor q/2
   \rfloor m \pmod{17}$ (legger sammen radene 1, 3, og 4 fra
   $\mathbf{b}$, mens han husker på å sentrere verdiene rundt $0$
@@ -1052,8 +1054,10 @@ Strukturelt er dette en instans av \emph{nærmeste vektor}.
 ToDo: Beskrive beviset.
 
 
-
+%
+%
 \section{Abstrakt algebra}
+%
 
 Tall er enkle å ha med å gjøre.  Det er fordi de bare har én
 egenskaper: Størrelse ($a$ kan kun være større, lik, eller mindre enn
@@ -1109,15 +1113,17 @@ sammen.  Fokus er på operasjonenes natur heller enn objektenes.
 %
 
 I beskrivelsen av ringer og kropper var vi nøye med å si ``et sett'',
-og så fokusere på operasjonene.  Polynomer på formen $a^n + b_1a^{n-1} + b_2a^{n-2}
-\cdots b_{n-1}a^2 + b_na + c$ kan man legge sammen, subtrahere, og multiplisere
-med hverandre.
+og så fokusere på operasjonene.  Polynomer på formen
+$$
+f(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_d x^d
+$$
+kan man legge sammen, subtrahere, og multiplisere med hverandre.
 
 Ved addisjon fungerer polynomet $0$ som identitet og $-p(x)$ er den
 inverse av $p(x)$.  Under multiplikasjon er det $1$ som gjør nytten
 som identitet.  Fordu polynomer er en ring, og ikke en kropp,  er det
 ingen garanti om divisjon.  Om vi bruker ringen $\mathbb{Z}$ som
-eksempel hvor $2,4 \in mathbb{Z}, \frac{4}{2} \in \mathbb{Z}$ mens
+eksempel hvor $2,4 \in \mathbb{Z}, \frac{4}{2} \in \mathbb{Z}$ mens
 $1,2 \in \mathbb{Z}, \frac{1}{2} \notin \mathbb{Z}$.
 
 Fordi man kan multiplisere polynomer kan de fungere som skalar.
@@ -1147,7 +1153,97 @@ multiplikasjon) skal realiseres.  Men skulle tro at når omgivelsen
 blir ``trangere'' da blir også løsningene lettere å nå, men slik synes
 det ikke å være.
 
-Vi skal sette sammen 
+\subsection{Koeffisientene $a_i \in \mathbb{Z}_p$}
+
+Utgangepunktet er altså generelle polynomer på formen
+$$
+f(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_d x^d
+$$
+Den første begrensningen er at $a_i \in \mathbb{Z}_p$ for et primtall
+$p$.  Det har to formål:
+\begin{itemize}
+\item Når $b\in\mathbb{Z}_p$ vil koeffisientene ikke vokse ut over
+  $p-1$ ved addisjon og multiplikasjon.  Det gjør også at 
+  implementasjon blir raskene (fordi man på forhånd kan allokere plass
+  til tallene fordi man vet hvor store (lange) de kan bli), og
+\item $\mathbb{Z}_p$ er en kropp (ikke en ring).  Det sikrer at i
+  tillegg til addisjon og multiplikasjon, har alle elementer en
+  multiplikativ invers (divisjon er garantert å fungere).  Det er en
+  forutsetning for at Gauss' metode for redusjon av sett av likninger
+  skal fungere.
+\end{itemize}
+
+Merk at selv om koeffisientene er fra kroppen $\mathbb{Z}_p$ som
+sikrer at divisjon er mulig, gir det ingen føringer for om selve
+polynomene kan divideres.  I en kropp bygget av polynomer må alle
+polynomer $f(x)$ ha en invers slik at $f(x) \cdot g(x) = 1$.  Men når
+man multipliserer polynomer vil graden alltid øke.
+
+Videre, kroppen $\mathbb{Z}_p$ tolker vi intuitivt som $\{0, 1, \dots,
+p-2, p-1\}$.  Men som vi så i kapitlene~\ref{sec_korteste-vektor}
+og~\ref{sec:nærmeste}, og reflektert
+i~\ref{subsec:generering-av-nøkler}, trenger vi konseptet avstand.
+At vi velger å representere verdiene som
+$$
+a \in \left\{-\left\lfloor \frac{p}{2} \right\rfloor, \dots,
+\left\lfloor \frac{p}{2} \right\rfloor\right\}
+$$
+heller enn $\{0, 1, \dots, p-1\}$ påvirker ikke beregningene.  Men med
+konseptet avstand som kontekst er det klart at $-1$ er nær $0$ mens
+$p-1$ ikke er det, selv om $-1 = p-1 \pmod p$.
+
+En annen kontekst for oss er at vi operer med støy, som diskutert
+i~\ref{sec:likninger-med-støy}.  Det naturlige er at støy er fordelt
+rundt $0$ og da blir $p-1$ mer komplisert enn $-1$.
+
+Til slutt: Det er en aritmetisk fordel å kunne operere med
+$(-2)(-2)=4$ heller enn $(p-2)(p-2) = 4$.  Selv om, som sagt,
+resultatet blir det samme.
+
+Vi fanger ``polynomer i x med koeffisienter fra $\mathbb{Z}_p$ med
+notasjonen $\mathbb{Z}_p[x]$.
+
+%
+%
+\subsection{Reduserbare polynomer}
+%
+I $\mathbb{R}$ kan ikke $x^2+1$ faktoriseres til $(x-r_1)(x-r_2), r_i
+\in \mathbb{R}$.  Det vil si at når konteksten polynomer i
+$\mathbb{R}$ kan vi se på $x^2+1$ som et ``primtall''. 
+Om konteksten derimot er $\mathbb{C}$ har vi at $x^2+1 = (x+i)(x-i)$.
+Over $\mathbb{Z}_5$ får vi, fordi $5 \equiv 0 \pmod 5$, at $x^2+1 =
+(x-2)(x-3)$.
+
+Det er en egenskap med viktige konnotasjoner at alt interessant her i
+Verden har som atributt at \emph{Context is evenryting!}
+
+
+
+%
+%
+\subsection {Polynomer modulo $(x^n+1)$, og ideal}
+%
+Av grunner som ligner på at koeffisienter begrenses til $\mathbb{Z}_p$
+ønsker vi å sikre at polynomene ikke vokser.  Det gjør vi ved å
+dividere med et polynom av grad maksimal det vi ønsker skal være
+grensen.
+
+Alle operasjoner på polynomene (multiplikasjon og addisjon) gjøres
+modulo $(x^n +1)$.  Fordi $x^n \equiv -1$ får vi $x^{n+1} = x\cdot x^n
+\equiv x(-1) = -x$ og $x^{n+2} = x^2 \cdot x^n \equiv x^2 \cdot (-1) =
+-x^2$ og så videre.
+
+Vårt kjøretøy er $\mathbb{Z}_p[x]$ og notasjonen for å vise at alle
+polynomer divideres med $(x^n+1)$ er $\mathbb{Z}_p[x]/(x^n+1)$
+
+Når vi opererer i $\mathbb{Z}_{17}$ så er $8+9 \equiv 0 \pmod 17$.
+Det betyr at $g(x)(8+9) \equiv 0 \pmod 17$.  På sammen måte, i
+$\mathbb{Z}_p[x]/(x^n+1)$ vil $g(x)(x^n+1) \equiv 0 (\mod x^n+1)$.
+
+x
+
+
+
 
 
 %
