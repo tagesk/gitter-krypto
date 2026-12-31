@@ -2,6 +2,7 @@
 \documentclass[a4paper, parskip=half]{scrartcl}
 \usepackage[top=3cm, bottom=3cm]{geometry}
 
+\usepackage{array}
 % For vakrere referanser
 \usepackage{cite}
 \usepackage{graphicx}
@@ -62,10 +63,9 @@ forstår hvorfor man ikke kan (mot)bevise.
 
 Alternativt: Faktorisering er vanskelig i det generelle tilfellet,
 svært vanskelig i noen tilfeller, men lett i andre.  Når man genererer
-opp primtall og multipliserer det kan man ikke vite om akkurat dét
-primtallet avslører en svakhet.  Årsaken er at alle betraktninger om
-kompleksitet er knyttet til de vanskeligste instansene.  Vi skal
-returnere til dette.
+opp primtallkan man ikke vite om akkurat dét primtallet avslører en
+svakhet. Faktorisering er ``vanskelig'' fordi kompleksitet er knyttet
+til de vanskeligste instansene.
 
 De matematiske problemene som ligger til grunn for asymetrisk
 kryptografi er basert på at det finnes en skjult, indre struktur som
@@ -77,10 +77,10 @@ til å bringe strukturen (signalet) frem.  Det magiske ordet her er
 Symmetrisk kryptografi, derimot, synes ikke å være truet på noen
 interessant måte av kvantemaskiner.  Algoritmene fokuserer på å
 ``tynne ut'' informasjonen uten noen algebraisk struktur.  Komplett
-søk av løsningsrommet er (fremdeles) eneste kjente fremgangsmåte.  Grovers
-algoritme~\cite{Grover1996} halverer riktignok løsningsrommet (målt i
-bit) men det er beregningsmessig billig å gå fra \textsc{Aes-128} til
-\textsc{Aes-256}.
+søk av løsningsrommet er (fremdeles) eneste kjente fremgangsmåte.
+Grovers algoritme~\cite{Grover1996} halverer riktignok løsningsrommet
+(målt i bit) men det er beregningsmessig billig å gå fra
+\textsc{Aes-128} til \textsc{Aes-256}.
 
 For å sikre oss mot utviklingen innen kvanteberegninger ønsker vi å
 bygge asymetrisk kryptografi på problemer som er ``vanskelige'' på
@@ -90,6 +90,9 @@ En mulighet er gitter-krypto\footnote{\textit{Lattice-based
   cryptography} på engelsk.} Det er teknikk basert på spørsmål som
 stilles i kontekst av vektorrom med ikke-ortogonale, diskét
 basisvektorer.
+
+Vi starter med litt lineær og abstrakt algebra, før vi diskuterer to
+NIST standarder for kryptering.
 
 %
 %
@@ -443,7 +446,7 @@ $B_{\text{dårlig}}$ er svært nær parallelle.  Det setter krav til $U$:
 \begin{itemize}
 \item Velg $p,q,r,s \in \mathbb{N}$ mye større enn $1$;
 \item slik at $p/r \approx q/s$, og
-\item $ps-qr = \pm1$ som sikrer at determinanten blir $±1$.
+\item $ps-qr = \pm 1$ som sikrer at determinanten blir $\pm 1$.
 \end{itemize}
 %
 Som illustrasjon kan vi bruke $U = \begin{pmatrix} 10 & 11 \\ 9 &
@@ -460,7 +463,7 @@ forskjellen mellom dem $0.004$ radianer eller bare $\approx
 {0.10}^\circ$.
 Det vil knapt være synlig på en figur.
 
-Å verifisere $ps-qr = \pm 1$ er enkelt, men i realitetene skal vi
+Å verifisere $ps-qr = \pm  1$ er enkelt, men i realitetene skal vi
 operere på matriser som har hundrevis av dimensjoner.  Derfor, i
 praksis:
 \begin{itemize}
@@ -527,7 +530,7 @@ Ettersom gitteret er det samme, er korteste vektor den samme.  I den
 gode basisen er verdien $v_{\text{god}} = (1, -1)$ mens
 $v_{\text{dårlig}} = (5, -3)$. 
 
-Eneste kjente måte å finne korteste vektor er å regne ut lengden av
+Eneste  måte å finne korteste vektor er å regne ut lengden av
 alle vektorer $v_{\text{dårlig}}=(i,j), i,j = 0, 1, 2, 3\dots$ i
 spiraler rundt ${(0,0}_{\text{dårlig}}$.  Jo lenger ``borte'' fra
 Origo man starter, jo flere runder må man gå i spiralen for å være
@@ -744,7 +747,7 @@ Dekryptering:
 Typisk anvendelse er å utveksle en sesjonsnøkkel, et tall, som er
 perfekt når formatet er $m = \mathbb{Z}^n$.
 
-\subsubsection{Zero-knowledge}
+\subsection{Zero-knowledge}
 
 I margen noterer vi at dersom  $\mathbf{e}$ velges tilfeldig, da vil 
 to krypteringer av samme $m$ være forskjellig.  Det vil si
@@ -761,7 +764,7 @@ hvilken basis man bruker.  Men det er bare i teorien at teori og
 praksis er det samme.  Avrunding kombinert med eksponensiell vekst i
 antall muligheter som må forsøkes gir det man trenger.
 
-Som med det meste annet basert på problemeer som vokser eksponesielt
+Som med mye annet basert på problemeer som vokser eksponesielt
 uten å være basert på en underliggende algebraisk egenskap,
 er\footnote{\emph{famouns last words}} gitter-kryptografi trygg mot
 kvante-datamaskiner.
@@ -969,6 +972,7 @@ mens hennes hemmelige nøkkel er  $\mathbf{s} = (5, 3)^T$.
 %
 %
 \subsubsection{Kryptering}
+\label{subsec:kryptering}
 
 Anta her at vi krypterer $l=1$ bit.  For å kryptere gjør man et utvalg
 av likningene i $\mathbf{A}$.  I praksis ved å ta følgende steg:
@@ -1008,16 +1012,20 @@ $l=4$:
   $\mathbf{b}$, mens han husker på å sentrere verdiene rundt $0$
   (altså ikke $[0..16]$ men $[-8..8]$):
   $$v = (6 + 0 + 1) + 8(1) = 15 \pmod{17}$$
-  
 \end{enumerate}
-Den kryperterte meldingen er nå $(\mathbf{u}, v) =
-\left(\begin{pmatrix} 15 \\ 5 \end{pmatrix},\ 15\right)$.
-
+Den kryperterte meldingen er nå
+\begin{equation}
+  (\mathbf{u}, v) =
+  \left(\begin{pmatrix} 15 \\ 5 \end{pmatrix},\ 15\right)
+  \label{eq:krypterte-data}
+\end{equation}
+Den sendes fra Bob til Alice.
 
 
 %
 %
 \subsubsection{Dekryptering}
+\label{subsec:dekryptering}
 
 Alice mottar den kryptering meldingern $(\mathbf{u}, v)$. Fordi hun
 kjenner $\mathbf{s}$ kan hun beregne
@@ -1050,7 +1058,7 @@ Vi ser at støyen introdusert av $\mathbf{e}$ bestmemmes av
 $\mathbf{r}$ til å være $\mathbf{e}^T\mathbf{r} = e_1 + e_3 + e_4 = 1
 + 0 + 1 = 2$.
 
-\subsubsection{Konklusjon}
+\subsection{Konklusjon}
 
 Strukturelt er dette en instans av \emph{nærmeste vektor}.
 
@@ -1060,7 +1068,8 @@ ToDo: Beskrive beviset.
 %
 %
 \section{Abstrakt algebra}
-%
+\label{sec:abstrakt-algebra}
+
 
 Tall er enkle å ha med å gjøre.  Det er fordi de bare har én
 egenskaper: Størrelse ($a$ kan kun være større, lik, eller mindre enn
@@ -1274,12 +1283,8 @@ g(x)h(x) \pmod q$, da får vi to polynomer som ikke er med i idealet
 %
 \section {ML-KEM}
 
-
-
-ML-KEM er standardisert av NIST for kryptering.
-
-
-\subsection{Motivasjon}
+ML-KEM er standardisert av NIST for kryptering~\cite{nist2024fips203},
+basert på CRYSTALS-Kyber~\cite{alkim2016newhope}.
 
 Det er to store problemer med \textsc{Lwe}, og det er ytelse i både
 tid og rom.  For å være sikker bør matrisen med tilfeldige tall
@@ -1287,8 +1292,182 @@ $\mathbf{A} = \mathbb{Z}^{m \times n}$ ha $n=512$ eller større.  En
 integer tar opp minst to bytes, kanskje mer enn fire.  Hver nøkkel
 blir flere kilobytes stor, og operasjoner på dem tilsvarende trege.
 
+I \textsc{Module-Lwe} bruker vi ringen $R_p$ som skalarer og lager
+vektorer med polynomer; vi så på hva en module er i
+seksjon~\ref{sec:abstrakt-algebra}.  Hvor store vektorene er, altså
+størrelsen på modulen, kaller vi $k$.  Som eksempel bruker vi $R_{17}
+= \mathbb{Z}_{17}[x]/(x^4+1)$ med $k=2$.
+Argumentasjonen for at \textsc{Module-Lwe} er like sikkert som
+\textsc{Lwe} er å finne i~\cite{langlois2015worstcase}.
+
+Vi følger fremgangsmåten fra kapittel~\ref{sec:likninger-med-støy},
+med utgangspunktet som er:
+$$
+\mathbf{b} = \mathbf{A}\mathbf{s} + \mathbf{e}
+$$
+
+Vi genererer en offentlig nøkkel slik at  $\mathbf{A} \in
+R_{17}^{2 \times 2}$:
+
+\begin{equation}
+  \begin{aligned}
+    \mathbf{A} &= \begin{pmatrix} a_{11}(x) & a_{12}(x) \\ a_{21}(x) &
+      a_{22}(x) \end{pmatrix} \\
+    &= \begin{pmatrix} 1 + 2x & 3 + x^2 \\ 4x & 2 + x^3 \end{pmatrix}
+  \end{aligned}
+  \label{eq:a-offentlig-eksempel}
+\end{equation}
+
+Velger hemmelig nøkkel $\mathbf{s} \in R_{17}^2$ (med små verdier
+$\{-1, 0, 1\}$):
+$$
+\mathbf{s} = \begin{pmatrix} s_1(x)
+  \\ s_2(x) \end{pmatrix} = \begin{pmatrix} 1 + x^2 \\ x -
+  x^3 \end{pmatrix}
+$$ 
+og til slutt støy som skal introduseres $\mathbf{e}$ (også $\in
+R_{17}^2$):
+$$
+\mathbf{e} = \begin{pmatrix} e_1(x) \\ e_2(x) \end{pmatrix}
+= \begin{pmatrix} 1 - x \\ x^2 \end{pmatrix}
+$$
+
+Vi kan nå regne de to delene i $b_1(x)$:
+$$
+b_1(x) = a_{11}(x)s_1(x) + a_{12}(x)s_2(x) + e_1(x)
+$$
+Første produkt
+\begin{align*}
+  a_{11}(x)s_1(x) &= (1 + 2x)(1 + x^2) \\
+  &= 1 + 2x + x^2 + 2x^3
+\end{align*}
+Andre produkt, og huskter at $n=4$ slik at $x^5 \equiv -x$:
+\begin{align*}
+  a_{12}(x)s_2(x) &= (3 + x^2)(x - x^3) \\
+  &= 3x - 3x^3 + x^3 - x^5 \\
+  &= 3x - 2x^3 - x^5 \\
+  &= 3x - 2x^3 - (-x) \\
+  &= 4x - 2x^3
+\end{align*}
+Legg til feilen $e_1(x) = 1 - x$:
+\begin{align*}
+  b_1(x)& = (1 + 2x + x^2 + 2x^3) + (4x - 2x^3) + (1 - x)\\
+  &= (1 + 1) + (2 + 4 - 1)x + x^2 + (2 - 2)x^3\\
+  &= 2 + 5x + x^2
+\end{align*}
+Tilsvarende for  $b_2(x)$
+$$b_2(x) = a_{21}(x)s_1(x) + a_{22}(x)s_2(x) + e_2(x)$$
+Første produkt:
+\begin{align*}
+  a_{21}(x)s_1(x) &= (4x)(1 + x^2) \\
+  &= 4x + 4x^3
+\end{align*}
+Andre produkt og vi glemmer ikke at $x^4 \equiv -1$, $x^6 \equiv
+-x^2$, og $-1 \equiv 16 \pmod{17}$: 
+\begin{align*}
+  a_{22}(x)s_2(x) &= (2 + x^3)(x - x^3)\\
+  &= 2x - 2x^3 + x^4 -x^6\\
+  &= 2x - 2x^3 + (-1) - (-x^2) \\
+  &= -1 + 2x + x^2 - 2x^3 \\
+  &=16 + 2x + x^2 + 15x^3 \pmod{17}
+\end{align*}
+Til slutt, legg sammen og legg til feilen $e_2(x) = x^2$:
+\begin{align*}
+  b_2(x) &= (4x + 4x^3) + (16 + 2x + x^2 + 15x^3) + x^2\\
+  &= 16 + 6x + 2x^2 + 19x^3 \equiv 16 + 6x + 2x^2 + 2x^3 \pmod{17}
+\end{align*}
+Det endelige resultatet er
+\begin{equation}
+  \begin{aligned}  
+    \mathbf{b} = \mathbf{As}+\mathbf{e} = \begin{pmatrix} 2 + 5x + x^2 \\ 16 + 6x + 2x^2 +
+      2x^3 \end{pmatrix} \in R_{17}^2
+  \end{aligned}
+  \label{eq:ABs}
+\end{equation}
+
+Alice publiserer den offentlige nøkkelen $\mathbf{A}$
+(\ref{eq:a-offentlig-eksempel}) og det vi kan kalle ``bruken av den''
+hvor støyen er med (\ref{eq:ABs}).
+
+Kryptering følger nå samme logikk som vist i
+kapittel~\ref{subsec:kryptering} og dekryptering som vist
+i kapittel~\ref{subsec:dekryptering}.  Litt mer omstendelig fordi vi
+nå snakker om polynomer heller enn (bare) vektorer.
+
+Den algebraiske omgivelsen er (mye) rikere enn det vi er vant til.
+Hvert polynom i $\mathbb{R}_{17}$ bidrar med fire koeffisienter, mens
+$k=2$ gir $2\times 4 = 8$ variabler.  Det vil si at selv en $2\times
+2$ matrise av tredje grad (fordi $n=4$) realiserer et sett av $8\times
+8$ lineære likninger (med støy).
+
+I \textsc{Ml-Kem-512} er $n=256$ og $q=3329$ mens $k$ er fremdeles
+$2$.
 
 
+%
+%
+\section{Koding}
+%
+
+Når nøkler, sertifikater, og krypterte data skal sendes over et nett,
+da må det koding til.  Alt som skal sendes er polynomer, og da er det
+tilstrekkelig med koeffisientene.
+Polynomene i $R_q = \mathbb{Z}_q[x]/(x^n + 1)$, har formen $a(x) = a_0
++ a_1 x + \dots + a_{n-1} x^{n-1}$.  Det sendes som en liste av av de
+$n$ koefiisientene
+$$
+[a_0,\ a_1,\ a_2,\ \dots,\ a_{n-1}]
+$$
+I tillegg pakkes bitene så tett som mulig.
+
+I ML-KEM ($q=3329, n=256$) vil verdiene være mellom $0$ og $3328$.
+Ettersom $2^{12}=4096$ og $12$ er $1.5$ byte pakkes to koeffisienter
+over tre byte.  Det vil si at et polynom med $n=256$ (ML-KEM-256)
+krever $384$ bytes.  ML-KEM-1024 krever $1536$ bytes.
+
+Når det gjelder $\mathbf{A}$ (\ref{eq:a-offentlig-eksempel} på
+side~\pageref{eq:a-offentlig-eksempel}) er den fylt av tilfeldige tall.
+Heller enn å generere den slik vi har indikert her, finner Alice
+$32$ byte ($256$ bits) tilfeldige data, og bruker en \textit{hash
+  funksjon} til å generere opp innholde av matrisen.  Så matrisen
+utgjør kun $32$ når den sendes.  Når Bob skal kryptere bruker han også
+de $32$ bytes til å generere opp $\mathbf{A}$.
+Godt forklart i~\cite{alkim2016newhope}.  Fremgangsmåten er en del av
+NIST-standarden.
+
+Bob skal sende to (sett med) polynomer (se (\ref{eq:krypterte-data})
+på side~\pageref{eq:krypterte-data}).  Men dette er tross alt
+kryptering \emph{with errors}.  Det vil si at vi kan introdusere
+(enda) litt mer støy.  Konkret: Det er mulig å droppe den minst
+signfikante bit i hver eneste byte og Alice vil likevel komme til
+riktig resultat.  Sikkerheten henger ikke på mengden støy, så lenge
+den er tilstrekkelig; det er bare i teorien (og knapt der) at økt støy
+fører til økt sikkerhet.
+
+%
+% Tabell over størrelser
+\begin{table}[tbp]
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{} l l >{\raggedright\arraybackslash}p{4.2cm} r @{}}
+    \toprule
+    Objekt & Innhold & Koding &  bytes \\
+    \midrule
+    Offentlig nøkkel $(\mathbf{b}, \rho)$ & $R_q^3 \times
+    \{0,1\}^{256}$ & 3 polynomer 12 bits/koeff + 32-byte & $1152 + 32 = 1184$ \\
+    Kryptotekst $(\mathbf{u}, v)$    & $R_q^3 \times R_q$           & $\mathbf{u}$ med 10 bits/koeff + $v$ med 4 bits/koeff & $960 + 128 = 1088$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Koding av ML-KEM-768 ($n = 256$, $q = 3329$, $k = 3$).}
+  \label{tab:ml-kem-768-sizes}
+\end{table}
+
+Om vi velger midt på treet MK-KEM-768 er størrelsen som vist i
+tabell~\ref{tab:ml-kem-768-sizes}.  I tillegg kommer den hemmelige
+nøkkelen $\mathbf{s}$ som inneholder $R_q^3$ (3 polynomer med 12
+bits/koeffisient), for en total av $1152$ bytes.  Naturligvis, når
+Alice lagrer sin hemmelig nøkkel må hun også lagre sin offentlige, så
+det kommer i tillegg hos henne.
 
 \bibliographystyle{plain}
 \bibliography{gitter}
