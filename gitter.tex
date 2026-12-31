@@ -1374,7 +1374,8 @@ Andre produkt og vi glemmer ikke at $x^4 \equiv -1$, $x^6 \equiv
 Til slutt, legg sammen og legg til feilen $e_2(x) = x^2$:
 \begin{align*}
   b_2(x) &= (4x + 4x^3) + (16 + 2x + x^2 + 15x^3) + x^2\\
-  &= 16 + 6x + 2x^2 + 19x^3 \equiv 16 + 6x + 2x^2 + 2x^3 \pmod{17}
+  &= 16 + 6x + 2x^2 + 19x^3 \\
+  &\equiv 16 + 6x + 2x^2 + 2x^3 \pmod{17}
 \end{align*}
 Det endelige resultatet er
 \begin{equation}
@@ -1468,6 +1469,25 @@ nøkkelen $\mathbf{s}$ som inneholder $R_q^3$ (3 polynomer med 12
 bits/koeffisient), for en total av $1152$ bytes.  Naturligvis, når
 Alice lagrer sin hemmelig nøkkel må hun også lagre sin offentlige, så
 det kommer i tillegg hos henne.
+
+%
+%
+\section{Konklusjon}
+%
+
+Som forventet er ML-KEM betydelig mer komplisert enn \textsc{Rsa} og
+\textsc{D-H}.  Det er åpenbart en del tekniske detaljer som er
+vanskelig å forstå virkningen av, men som er helt avgjørende for
+sikkerheten.
+
+Om vi sammenligner  med \textsc{Ecc}, hvor matematikken er betydelig
+(!) mer komplisert men bruken mye enklere. En matematiker jeg kjente
+estimerte for ti år siden at færre enn 50 mennesker i Norge.  Det er
+neppe flere i dag.
+
+Å få et godt grep om ML-KEM er innenfor rekkeveidde.
+
+\newpage
 
 \bibliographystyle{plain}
 \bibliography{gitter}
