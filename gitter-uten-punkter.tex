@@ -1,9 +1,14 @@
-    \begin{tikzpicture}[
-        scale=1.2,
-        >=Stealth,
-        vector/.style={thick, ->},
-        latticepoint/.style={circle, fill=blue!80!black, inner sep=2.2pt}
-      ]
+\begin{tikzpicture}[
+  scale=1.2,
+  >=Stealth,
+  vector/.style={thick, ->},
+  latticepoint/.style={circle, fill=blue!80!black, inner sep=2.2pt},
+  indexlabel/.style={font=\scriptsize, text=blue!80!black, fill=white, inner sep=1pt, above right=1.5pt}  
+]
+
+  % Våre standard farger
+  \definecolor{sumRed}{RGB}{190, 20, 60}
+  \definecolor{basisBlue}{RGB}{30, 100, 180}
 
       % Strandard koordinatsystem
       \draw[help lines, color=gray!20, thin] (-1,-1) grid (4,4);
@@ -31,12 +36,13 @@
           \ifdim \px pt > -0.9pt \ifdim \px pt < 3.8pt
           \ifdim \py pt > -0.9pt \ifdim \py pt < 3.8pt
           \node[latticepoint] at (\px,\py) {};
+          \node[indexlabel] at (\px,\py) {$(\a,\b)$};          
           \fi\fi\fi\fi
         }
       }
 
       % Basisvektorer
-      \draw[vector, blue!80!black, very thick] (0,0) -- (1,2)
+      \draw[vector, basisBlue, very thick] (0,0) -- (1,2)
       node[midway, left=2pt] {$\mathbf{b}_1 = (1,2)$};
       
       \draw[vector, blue!80!black, very thick] (0,0) -- (2,1)
